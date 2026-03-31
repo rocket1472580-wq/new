@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --gold: #c5a059;
+        --dark: #1a1a1a;
+        --bg: #f5f6f8;
+        --white: #fff;
+        --text: #2c3e50;
+        --muted: #7f8c8d;
+        --border: #e8eaef;
+        --error: #d9534f;
+        --success: #4caf50;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Montserrat", sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin-top: 0;
+        color: var(--dark);
+        font-family: "Playfair Display", serif;
+      }
+      .layout {
+        display: flex;
+        min-height: 100vh;
+      }
+      .sidebar {
+        width: 260px;
+        background: var(--white);
+        border-right: 1px solid var(--border);
+        padding: 22px 14px;
+      }
+      .sidebar h2 {
+        font-size: 1.2rem;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+      }
+      .sidebar a {
+        display: block;
+        text-decoration: none;
+        color: var(--muted);
+        padding: 9px 10px;
+        border-radius: 6px;
+        margin-bottom: 6px;
+        cursor: pointer;
+        font-size: 0.84rem;
+      }
+      .sidebar a.active,
+      .sidebar a:hover {
+        color: var(--gold);
+        background: rgba(197, 160, 89, 0.12);
+      }
+      .main {
+        flex: 1;
+        padding: 16px;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin-bottom: 10px;
+      }
+      .header h1 {
+        font-size: 1.5rem;
+        margin: 0;
+      }
+      .header-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 2px solid var(--gold);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        overflow: hidden;
+      }
+      .avatar img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .sidebar-toggle {
+        display: none;
+        border: 1px solid var(--border);
+        background: var(--white);
+        color: var(--dark);
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+      }
+      .sidebar-backdrop {
+        display: none;
+      }
+      .content-section {
+        display: none;
+      }
+      .content-section.active {
+        display: block;
+      }
+      .card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px;
+        margin-bottom: 10px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .stat {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px;
+      }
+      .stat .label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .stat .value {
+        font-size: 1.5rem;
+        font-family: "Playfair Display", serif;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .form-group {
+        margin-bottom: 8px;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 0.8rem;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 8px 9px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-family: inherit;
+      }
+      textarea {
+        min-height: 70px;
+        resize: vertical;
+      }
+      .btn {
+        border: none;
+        border-radius: 6px;
+        padding: 8px 11px;
+        cursor: pointer;
+        font-size: 0.8rem;
+      }
+      .btn-gold {
+        background: var(--gold);
+        color: var(--white);
+      }
+      .btn-secondary {
+        background: #4f6070;
+        color: var(--white);
+      }
+      .btn-danger {
+        background: var(--error);
+        color: var(--white);
+      }
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .alert {
+        border-radius: 6px;
+        padding: 9px 10px;
+        margin-bottom: 8px;
+      }
+      .alert-success {
+        background: rgba(76, 175, 80, 0.18);
+        color: #245f2c;
+      }
+      .alert-error {
+        background: rgba(217, 83, 79, 0.18);
+        color: #8a2a28;
+      }
+      .usage {
+        padding: 10px;
+        border-left: 3px solid var(--gold);
+        background: rgba(197, 160, 89, 0.08);
+        font-size: 0.84rem;
+        margin-bottom: 8px;
+      }
+      .property-card {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px;
+        margin-bottom: 8px;
+      }
+      .status {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+      }
+      .pending {
+        background: rgba(243, 156, 18, 0.2);
+      }
+      .approved {
+        background: rgba(76, 175, 80, 0.2);
+      }
+      .rejected {
+        background: rgba(217, 83, 79, 0.2);
+      }
+      .open {
+        background: rgba(49, 130, 206, 0.2);
+      }
+      .in_progress {
+        background: rgba(243, 156, 18, 0.2);
+      }
+      .resolved {
+        background: rgba(76, 175, 80, 0.2);
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        border-bottom: 1px solid var(--border);
+        padding: 8px 6px;
+        text-align: left;
+        font-size: 0.83rem;
+        vertical-align: top;
+      }
+      th {
+        font-size: 0.72rem;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .wizard {
+        display: none;
+        border-top: 1px solid var(--border);
+        margin-top: 10px;
+        padding-top: 10px;
+      }
+      .wizard-step {
+        display: none;
+      }
+      .wizard-step.active {
+        display: block;
+      }
+      .plan-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 8px;
+      }
+      .plan-card {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px;
+      }
+      .plan-card.current {
+        border-color: var(--gold);
+        background: rgba(197, 160, 89, 0.08);
+      }
+      .plan-title {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        font-weight: 600;
+      }
+      .current-tag {
+        font-size: 0.65rem;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: var(--gold);
+        color: #fff;
+      }
+      .plan-price {
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        margin-top: 5px;
+      }
+      .coord-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .coord-row input {
+        flex: 1;
+      }
+      .amenity-entry {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .amenity-entry input {
+        flex: 1;
+      }
+      .amenity-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .amenity-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 9px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: #fff;
+      }
+      .amenity-chip button {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        padding: 0;
+        line-height: 1;
+      }
+      .image-alt-list {
+        margin-top: 8px;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .image-alt-list .line {
+        padding: 4px 0;
+        border-bottom: 1px dashed var(--border);
+      }
+      @media (max-width: 860px) {
+        .layout {
+          display: block;
+        }
+        .main {
+          padding: 12px;
+        }
+        .sidebar-toggle {
+          display: inline-flex;
+        }
+        .sidebar {
+          position: fixed;
+          top: 0;
+          left: 0;
+          height: 100vh;
+          width: min(82vw, 300px);
+          border-right: 1px solid var(--border);
+          border-bottom: none;
+          transform: translateX(-105%);
+          transition: transform 0.24s ease;
+          overflow-y: auto;
+          z-index: 1100;
+        }
+        body.sidebar-open {
+          overflow: hidden;
+        }
+        body.sidebar-open .sidebar {
+          transform: translateX(0);
+        }
+
+        .sidebar a {
+          margin-bottom: 0;
+        }
+        .sidebar-backdrop {
+          display: block;
+          position: fixed;
+          inset: 0;
+          border: none;
+          background: rgba(26, 26, 26, 0.35);
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.2s ease;
+          z-index: 1050;
+        }
+        body.sidebar-open .sidebar-backdrop {
+          opacity: 1;
+          pointer-events: auto;
+        }
+        .header {
+          gap: 8px;
+          flex-wrap: wrap;
+        }
+        .header h1 {
+          font-size: 1.3rem;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside id="sidebarMenu" class="sidebar">
+        <h2>Resale Center</h2>
+        <nav>
+          <a
+            id="defaultOpen"
+            class="active"
+            onclick="showSection('dashboard', this)"
+            ><i class="fas fa-th-large"></i> Dashboard</a
+          >
+          <a onclick="showSection('profile', this)"
+            ><i class="fas fa-user-circle"></i> My Profile</a
+          >
+          <a onclick="showSection('properties', this)"
+            ><i class="fas fa-building"></i> My Properties</a
+          >
+          <a onclick="showSection('leads', this)"
+            ><i class="fas fa-address-book"></i> Lead CRM</a
+          >
+          <a onclick="showSection('subscriptions', this)"
+            ><i class="fas fa-gem"></i> Subscriptions</a
+          >
+          <a onclick="showSection('help', this)"
+            ><i class="fas fa-life-ring"></i> Help</a
+          >
+          <a onclick="handleLogout()"
+            ><i class="fas fa-sign-out-alt"></i> Logout</a
+          >
+        </nav>
+      </aside>
+      <button
+        id="sidebarBackdrop"
+        class="sidebar-backdrop"
+        type="button"
+        aria-label="Close sidebar menu"
+      ></button>
+      <main class="main">
+        <div id="alertMessage"></div>
+        <div class="header">
+          <button
+            id="sidebarToggleBtn"
+            class="sidebar-toggle"
+            type="button"
+            aria-label="Toggle sidebar menu"
+            aria-controls="sidebarMenu"
+            aria-expanded="false"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+          <h1>User Dashboard</h1>
+          <div class="header-meta">
+            <span id="userName">Welcome, User</span
+            ><span id="userAvatar" class="avatar">U</span>
+          </div>
+        </div>
+        <section id="dashboard" class="content-section active">
+          <div class="stats">
+            <div class="stat">
+              <div class="label">Properties Listed</div>
+              <div id="listedCount" class="value">0</div>
+            </div>
+            <div class="stat">
+              <div class="label">New Leads</div>
+              <div id="newLeadCount" class="value">0</div>
+            </div>
+            <div class="stat">
+              <div class="label">Current Plan</div>
+              <div id="dashboardPlanName" class="value">Basic</div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Quick Summary</h3>
+            <p id="quickSummaryText">Loading account summary...</p>
+          </div>
+        </section>
+        <section id="profile" class="content-section">
+          <div class="card">
+            <h2>Profile Details</h2>
+            <div class="table-wrap">
+              <table>
+                <tr>
+                  <th>Full Name</th>
+                  <td id="profileFullname">-</td>
+                </tr>
+                <tr>
+                  <th>Email</th>
+                  <td id="profileEmail">-</td>
+                </tr>
+                <tr>
+                  <th>Phone</th>
+                  <td id="profilePhone">-</td>
+                </tr>
+                <tr>
+                  <th>Plan</th>
+                  <td id="profilePlan">-</td>
+                </tr>
+                <tr>
+                  <th>Member Since</th>
+                  <td id="profileCreatedAt">-</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Edit Profile</h3>
+            <form id="editProfileForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="editFullName">Full Name</label
+                  ><input id="editFullName" required />
+                </div>
+                <div class="form-group">
+                  <label for="editPhone">Phone</label><input id="editPhone" />
+                </div>
+                <div class="form-group" style="grid-column: 1/-1">
+                  <label for="editProfileImage">Profile Image</label
+                  ><input id="editProfileImage" type="file" accept="image/*" />
+                </div>
+              </div>
+              <div class="actions">
+                <button class="btn btn-gold" type="submit">Save Profile</button>
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Change Password</h3>
+            <form id="changePasswordForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="currentPassword">Current Password</label
+                  ><input id="currentPassword" type="password" required />
+                </div>
+                <div class="form-group">
+                  <label for="newPassword">New Password</label
+                  ><input
+                    id="newPassword"
+                    type="password"
+                    minlength="6"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="confirmPassword">Confirm Password</label
+                  ><input
+                    id="confirmPassword"
+                    type="password"
+                    minlength="6"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="actions">
+                <button class="btn btn-gold" type="submit">
+                  Update Password
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+        <section id="properties" class="content-section">
+          <div class="card">
+            <h2>My Property Portfolio</h2>
+            <div id="propertyUsageInfo" class="usage">
+              Loading property usage...
+            </div>
+            <div id="propertiesList">Loading properties...</div>
+            <div class="actions">
+              <button
+                id="showPropertyFormBtn"
+                class="btn btn-gold"
+                type="button"
+              >
+                <i class="fas fa-plus"></i> Add New Property
+              </button>
+            </div>
+            <div id="propertyWizardContainer" class="wizard">
+              <h3>Property Wizard</h3>
+              <div id="step-1" class="wizard-step active"></div>
+              <div id="step-2" class="wizard-step"></div>
+              <div id="step-3" class="wizard-step"></div>
+              <div id="step-4" class="wizard-step"></div>
+              <div id="step-5" class="wizard-step"></div>
+              <div id="step-6" class="wizard-step"></div>
+              <div id="step-7" class="wizard-step"></div>
+            </div>
+          </div>
+        </section>
+        <section id="leads" class="content-section">
+          <div class="card">
+            <h2>Lead CRM</h2>
+            <div id="leadSummary" class="usage">Loading leads...</div>
+            <div id="leadCrmList"></div>
+          </div>
+        </section>
+        <section id="subscriptions" class="content-section">
+          <div class="card">
+            <h2>Membership Plans</h2>
+            <div id="subscriptionSummary" class="usage">
+              Loading subscription details...
+            </div>
+            <div id="plansContainer" class="plan-grid"></div>
+          </div>
+        </section>
+        <section id="help" class="content-section">
+          <div class="card">
+            <h2>Help & Query Support</h2>
+            <p style="font-size: 0.84rem; color: var(--muted)">
+              Raise your support issue. You will get a query token for tracking.
+            </p>
+            <form id="helpQueryForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="helpSubject">Subject</label>
+                  <input id="helpSubject" maxlength="150" required />
+                </div>
+                <div class="form-group" style="grid-column: 1/-1">
+                  <label for="helpMessage">Message</label>
+                  <textarea
+                    id="helpMessage"
+                    maxlength="2000"
+                    required
+                  ></textarea>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="btn btn-gold" type="submit">
+                  Submit Query
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <h3>My Query Tickets</h3>
+            <div id="helpQueryList">No queries raised yet.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+      const fallbackPlans = {
+        basic: {
+          key: "basic",
+          name: "Basic",
+          priceInr: 0,
+          propertyLimit: 2,
+          description: "Essential access with up to 2 portfolio listings.",
+        },
+        silver: {
+          key: "silver",
+          name: "Silver",
+          priceInr: 99,
+          propertyLimit: 4,
+          description: "Better visibility and more listings.",
+        },
+        gold: {
+          key: "gold",
+          name: "Gold",
+          priceInr: 199,
+          propertyLimit: 7,
+          description: "Premium visibility and priority support.",
+        },
+        pro: {
+          key: "pro",
+          name: "Pro",
+          priceInr: 599,
+          propertyLimit: 12,
+          description: "Maximum listing and exposure.",
+        },
+      };
+      let currentUser = null;
+      let availablePlans = { ...fallbackPlans };
+      let currentPlanKey = "basic";
+      let leadCounts = { total: 0, new: 0, contacted: 0, closed: 0 };
+      let deleteRequests = [];
+      let helpQueries = [];
+      let propertyWizard = {
+        step1: {},
+        step2: {},
+        step3: {},
+        step4: [],
+        step5: [],
+        step6: {},
+        step7: {},
+      };
+
+      const stepHtml = {
+        1: `<h4>Step 1: Essential Details</h4><div class="form-grid"><div class="form-group"><label>Property Title</label><input id="propTitle"/></div><div class="form-group"><label>Intention</label><select id="propFor"><option value="sale">For Sale</option><option value="rent">For Rent</option><option value="lease">For Lease</option></select></div><div class="form-group"><label>Type</label><select id="propType"><option value="Flat">Flat</option><option value="Villa">Villa</option><option value="Plot">Plot</option><option value="Commercial">Commercial</option></select></div><div class="form-group"><label>Category</label><select id="propCategory"><option value="Residential">Residential</option><option value="Commercial">Commercial</option></select></div><div class="form-group"><label>Price</label><input id="propPrice" type="number"/></div><div class="form-group"><label>Status</label><select id="propStatus"><option value="Ready">Ready to Move</option><option value="Under construction">Under Construction</option></select></div><div class="form-group"><label>Furnishing</label><select id="propFurnishing"><option value="Furnished">Furnished</option><option value="Semi">Semi-Furnished</option><option value="Unfurnished">Unfurnished</option></select></div><div class="form-group"><label>RERA Number</label><input id="propRera"/></div></div><div class="actions"><button class="btn btn-gold" type="button" onclick="propertyWizardNext(1)">Next</button><button class="btn btn-secondary" type="button" onclick="hidePropertyForm()">Cancel</button></div>`,
+        2: `<h4>Step 2: Location Details</h4><div class="form-grid"><div class="form-group"><label>State</label><input id="propState"/></div><div class="form-group"><label>City</label><input id="propCity"/></div><div class="form-group"><label>Locality</label><input id="propLocality"/></div><div class="form-group"><label>Postal Code</label><input id="propPin"/></div><div class="form-group" style="grid-column:1/-1"><label>Address</label><textarea id="propAddress"></textarea></div><div class="form-group" style="grid-column:1/-1"><label>Map Coordinates</label><div class="coord-row"><input id="propLocation" placeholder="e.g. 26.9124, 75.7873"/><button class="btn btn-secondary" type="button" onclick="setCurrentCoordinates()">Use My Location</button></div></div><div class="form-group"><label>Landmark</label><input id="propLandmark"/></div><div class="form-group"><label>Nearby Amenities</label><input id="propNearby"/></div></div><div class="actions"><button class="btn btn-secondary" type="button" onclick="propertyWizardPrev(2)">Back</button><button class="btn btn-gold" type="button" onclick="propertyWizardNext(2)">Next</button></div>`,
+        3: `<h4>Step 3: Specifications</h4><div id="residential-fields" class="form-grid"><div class="form-group"><label>BHK</label><select id="propBhk"><option value="">Select BHK</option><option value="1">1 BHK</option><option value="2">2 BHK</option><option value="3">3 BHK</option><option value="4">4 BHK</option><option value="5+">5+ BHK</option></select></div><div class="form-group"><label>Bathrooms</label><select id="propBath"><option value="">Select Bathrooms</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5+">5+</option></select></div><div class="form-group"><label>Balconies</label><select id="propBalconies"><option value="">Select Balconies</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4+">4+</option></select></div><div class="form-group"><label>Floor</label><select id="propFloor"><option value="">Select Floor</option><option value="Basement">Basement</option><option value="Ground">Ground</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11+">11+</option></select></div><div class="form-group"><label>Total Floors</label><input id="propTotalFloors" type="number"/></div><div class="form-group"><label>Super Area</label><input id="propSuperArea" type="number"/></div><div class="form-group"><label>Carpet Area</label><input id="propCarpetArea" type="number"/></div><div class="form-group"><label>Facing</label><input id="propFacing"/></div></div><div id="commercial-fields" class="form-grid" style="display:none"><div class="form-group"><label>Premises Size</label><input id="propCommSize"/></div><div class="form-group"><label>Washroom</label><select id="propCommWashroom"><option value="yes">Yes</option><option value="no">No</option></select></div><div class="form-group"><label>Parking</label><select id="propCommParking"><option value="yes">Yes</option><option value="no">No</option></select></div><div class="form-group"><label>Suitable For</label><input id="propCommSuitable"/></div></div><div class="actions"><button class="btn btn-secondary" type="button" onclick="propertyWizardPrev(3)">Back</button><button class="btn btn-gold" type="button" onclick="propertyWizardNext(3)">Next</button></div>`,
+        4: `<h4>Step 4: Amenities</h4><div class="form-group"><label>Add Amenity</label><div class="amenity-entry"><input id="amenityInput" placeholder="e.g. Swimming Pool, Gym, Lift" onkeydown="if(event.key==='Enter'){event.preventDefault();addAmenity();}"/><button class="btn btn-secondary" type="button" onclick="addAmenity()">Add More</button></div></div><div id="amenitiesPreview" class="amenity-list"></div><div class="actions"><button class="btn btn-secondary" type="button" onclick="propertyWizardPrev(4)">Back</button><button class="btn btn-gold" type="button" onclick="propertyWizardNext(4)">Next</button></div>`,
+        5: `<h4>Step 5: Media Upload</h4><div class="form-group"><label>Project Name (for SEO image alt)</label><input id="propProjectName" placeholder="Project name for image alt text" oninput="handleImageFilesChanged()"/></div><div class="form-group"><label>Property Photos (Multiple)</label><input id="propImages" type="file" accept="image/*" multiple onchange="handleImageFilesChanged()"/></div><div id="imageAltPreview" class="image-alt-list"></div><div class="actions"><button class="btn btn-secondary" type="button" onclick="propertyWizardPrev(5)">Back</button><button class="btn btn-gold" type="button" onclick="propertyWizardNext(5)">Next</button></div>`,
+        6: `<h4>Step 6: Marketing Profile</h4><div class="form-group"><label>Description</label><textarea id="propDescriptionFull"></textarea></div><div class="form-group"><label>Highlights</label><textarea id="propHighlights"></textarea></div><div class="actions"><button class="btn btn-secondary" type="button" onclick="propertyWizardPrev(6)">Back</button><button class="btn btn-gold" type="button" onclick="propertyWizardNext(6)">Next</button></div>`,
+        7: `<h4>Step 7: SEO and Submit</h4><div class="form-group"><label>Meta Title</label><input id="propMetaTitle"/></div><div class="form-group"><label>Meta Description</label><textarea id="propMetaDesc"></textarea></div><div class="form-group"><label>Tags</label><input id="propTags"/></div><div id="wizardReviewInfo" class="usage"></div><div class="actions"><button class="btn btn-secondary" type="button" onclick="propertyWizardPrev(7)">Back</button><button class="btn btn-gold" type="button" onclick="propertyWizardNext(7)">Submit Listing</button></div>`,
+      };
+
+      function getAuth() {
+        return JSON.parse(localStorage.getItem("authUser") || "null");
+      }
+      function showAlert(message, type) {
+        const el = document.getElementById("alertMessage");
+        el.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+        setTimeout(() => {
+          el.innerHTML = "";
+        }, 3500);
+      }
+      function isMobileView() {
+        return window.matchMedia("(max-width: 860px)").matches;
+      }
+      function setSidebarOpen(open) {
+        const isOpen = Boolean(open);
+        document.body.classList.toggle("sidebar-open", isOpen);
+        const toggleBtn = document.getElementById("sidebarToggleBtn");
+        if (toggleBtn) {
+          toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          toggleBtn.innerHTML = isOpen
+            ? '<i class="fas fa-xmark"></i>'
+            : '<i class="fas fa-bars"></i>';
+        }
+      }
+      function toggleSidebar() {
+        setSidebarOpen(!document.body.classList.contains("sidebar-open"));
+      }
+      function closeSidebarOnMobile() {
+        if (isMobileView()) setSidebarOpen(false);
+      }
+      function showSection(id, linkEl) {
+        document
+          .querySelectorAll(".content-section")
+          .forEach((s) => s.classList.remove("active"));
+        document
+          .querySelectorAll(".sidebar nav a")
+          .forEach((a) => a.classList.remove("active"));
+        const sec = document.getElementById(id);
+        if (sec) sec.classList.add("active");
+        if (linkEl) linkEl.classList.add("active");
+        if (id === "properties") loadProperties();
+        if (id === "leads") loadLeadCrm();
+        if (id === "subscriptions") loadSubscriptionInfo();
+        if (id === "help") loadHelpQueries();
+        closeSidebarOnMobile();
+      }
+      async function handleLogout() {
+        try {
+          const fb = await import("/js/firebase-config.js");
+          if (fb && fb.auth && typeof fb.signOut === "function") {
+            await fb.signOut(fb.auth);
+          }
+        } catch (_e) {}
+        localStorage.removeItem("authUser");
+        localStorage.removeItem("userData");
+        localStorage.removeItem("userToken");
+        window.location.href = "/auth";
+      }
+      function statusBadge(status) {
+        const key = String(status || "pending").toLowerCase();
+        const label = key.replace(/_/g, " ");
+        return `<span class="status ${key}">${label}</span>`;
+      }
+      function toPlanPrice(plan) {
+        return Number(plan.priceInr || 0) > 0 ? `Rs ${plan.priceInr}` : "Free";
+      }
+      function updateDashboardWidgets(planName, listed) {
+        document.getElementById("dashboardPlanName").textContent =
+          planName || "Basic";
+        document.getElementById("listedCount").textContent = String(
+          Number(listed || 0),
+        );
+        document.getElementById("newLeadCount").textContent = String(
+          Number(leadCounts.new || 0),
+        );
+        document.getElementById("quickSummaryText").textContent =
+          `You have ${leadCounts.new || 0} new leads and ${leadCounts.total || 0} total leads.`;
+      }
+      async function fileToDataURL(file) {
+        return await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error("Unable to read image file"));
+          reader.readAsDataURL(file);
+        });
+      }
+      function escapeHtml(value) {
+        return String(value || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+      function amenityIconClass(name) {
+        const key = String(name || "").toLowerCase();
+        if (key.includes("pool")) return "fa-person-swimming";
+        if (key.includes("gym")) return "fa-dumbbell";
+        if (key.includes("park") || key.includes("garden")) return "fa-tree";
+        if (key.includes("lift") || key.includes("elevator"))
+          return "fa-elevator";
+        if (key.includes("security") || key.includes("cctv"))
+          return "fa-shield-halved";
+        if (key.includes("power")) return "fa-bolt";
+        if (key.includes("wifi") || key.includes("internet")) return "fa-wifi";
+        if (key.includes("parking") || key.includes("car"))
+          return "fa-square-parking";
+        if (key.includes("water")) return "fa-faucet-drip";
+        return "fa-circle-check";
+      }
+      function renderAmenitiesPreview() {
+        const wrap = document.getElementById("amenitiesPreview");
+        if (!wrap) return;
+        if (!propertyWizard.step4.length) {
+          wrap.innerHTML =
+            "<span style='color:var(--muted);font-size:.8rem;'>No amenities added yet.</span>";
+          return;
+        }
+        wrap.innerHTML = propertyWizard.step4
+          .map(
+            (item, idx) =>
+              `<span class="amenity-chip"><i class="fa-solid ${amenityIconClass(item)}"></i>${escapeHtml(item)}<button type="button" onclick="removeAmenity(${idx})"><i class="fa-solid fa-xmark"></i></button></span>`,
+          )
+          .join("");
+      }
+      function addAmenity() {
+        const input = document.getElementById("amenityInput");
+        if (!input) return;
+        const value = input.value.trim().replace(/\s+/g, " ");
+        if (!value) return;
+        const exists = propertyWizard.step4.some(
+          (a) => a.toLowerCase() === value.toLowerCase(),
+        );
+        if (!exists) propertyWizard.step4.push(value);
+        input.value = "";
+        renderAmenitiesPreview();
+      }
+      function removeAmenity(index) {
+        propertyWizard.step4 = propertyWizard.step4.filter(
+          (_, i) => i !== index,
+        );
+        renderAmenitiesPreview();
+      }
+      function buildSeoAlt(projectName, index) {
+        const base = String(
+          projectName || propertyWizard.step1.title || "Property",
+        )
+          .trim()
+          .replace(/\s+/g, " ");
+        return `${base} property image ${index + 1}`;
+      }
+      function handleImageFilesChanged() {
+        const fileInput = document.getElementById("propImages");
+        const projectInput = document.getElementById("propProjectName");
+        const list = document.getElementById("imageAltPreview");
+        if (!fileInput || !list) return;
+        const files = fileInput.files || [];
+        const baseName =
+          projectInput && projectInput.value.trim()
+            ? projectInput.value.trim()
+            : propertyWizard.step1.title || "Property";
+        if (!files.length) {
+          list.innerHTML = "<div class='line'>No images selected yet.</div>";
+          return;
+        }
+        list.innerHTML = Array.from(files)
+          .map(
+            (file, idx) =>
+              `<div class="line"><strong>${escapeHtml(file.name)}</strong><br/>Alt: ${escapeHtml(buildSeoAlt(baseName, idx))}</div>`,
+          )
+          .join("");
+      }
+      function renderWizardReviewInfo() {
+        const el = document.getElementById("wizardReviewInfo");
+        if (!el) return;
+        const imageCount = Array.isArray(propertyWizard.step5)
+          ? propertyWizard.step5.length
+          : 0;
+        el.textContent = `Ready to submit: ${propertyWizard.step1.title || "Property"} | Amenities: ${propertyWizard.step4.length} | Images: ${imageCount}`;
+      }
+      function setCurrentCoordinates() {
+        if (!navigator.geolocation) {
+          showAlert("Geolocation is not supported on this device.", "error");
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = Number(pos.coords.latitude).toFixed(6);
+            const lng = Number(pos.coords.longitude).toFixed(6);
+            const input = document.getElementById("propLocation");
+            if (input) input.value = `${lat},${lng}`;
+            showAlert("Location coordinates captured.", "success");
+          },
+          () => {
+            showAlert(
+              "Unable to fetch current location. Please allow GPS permission.",
+              "error",
+            );
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 },
+        );
+      }
+      function initWizardHtml() {
+        for (let i = 1; i <= 7; i++) {
+          document.getElementById(`step-${i}`).innerHTML = stepHtml[i];
+        }
+      }
+      function showPropertyForm() {
+        propertyWizard = {
+          step1: {},
+          step2: {},
+          step3: {},
+          step4: [],
+          step5: [],
+          step6: {},
+          step7: {},
+        };
+        document.getElementById("propertyWizardContainer").style.display =
+          "block";
+        propertyWizardShowStep(1);
+      }
+      function hidePropertyForm() {
+        document.getElementById("propertyWizardContainer").style.display =
+          "none";
+      }
+      function propertyWizardShowStep(step) {
+        document
+          .querySelectorAll(".wizard-step")
+          .forEach((el) => el.classList.remove("active"));
+        const el = document.getElementById(`step-${step}`);
+        if (el) el.classList.add("active");
+        const cat = document.getElementById("propCategory");
+        if (cat) {
+          const category = cat.value;
+          const r = document.getElementById("residential-fields");
+          const c = document.getElementById("commercial-fields");
+          if (r) r.style.display = category === "Residential" ? "grid" : "none";
+          if (c) c.style.display = category === "Commercial" ? "grid" : "none";
+        }
+        if (step === 4) {
+          renderAmenitiesPreview();
+        }
+        if (step === 5) {
+          const projectInput = document.getElementById("propProjectName");
+          if (projectInput && !projectInput.value.trim())
+            projectInput.value = propertyWizard.step1.title || "";
+          handleImageFilesChanged();
+        }
+        if (step === 7) {
+          renderWizardReviewInfo();
+        }
+      }
+      function propertyWizardPrev(step) {
+        propertyWizardShowStep(step - 1);
+      }
+      async function propertyWizardNext(step) {
+        if (step === 1) {
+          propertyWizard.step1 = {
+            title: document.getElementById("propTitle").value.trim(),
+            for: document.getElementById("propFor").value,
+            type: document.getElementById("propType").value,
+            category: document.getElementById("propCategory").value,
+            price: document.getElementById("propPrice").value,
+            status: document.getElementById("propStatus").value,
+            furnishing: document.getElementById("propFurnishing").value,
+            rera: document.getElementById("propRera").value,
+          };
+          if (!propertyWizard.step1.title) {
+            showAlert("Property title is required", "error");
+            return;
+          }
+        } else if (step === 2) {
+          propertyWizard.step2 = {
+            state: document.getElementById("propState").value,
+            city: document.getElementById("propCity").value,
+            locality: document.getElementById("propLocality").value,
+            address: document.getElementById("propAddress").value,
+            pin: document.getElementById("propPin").value,
+            location: document.getElementById("propLocation").value,
+            landmark: document.getElementById("propLandmark").value,
+            nearby: document.getElementById("propNearby").value,
+          };
+        } else if (step === 3) {
+          if (propertyWizard.step1.category === "Residential") {
+            propertyWizard.step3 = {
+              bhk: document.getElementById("propBhk").value,
+              bath: document.getElementById("propBath").value,
+              balconies: document.getElementById("propBalconies").value,
+              floor: document.getElementById("propFloor").value,
+              totalFloors: document.getElementById("propTotalFloors").value,
+              superArea: document.getElementById("propSuperArea").value,
+              carpetArea: document.getElementById("propCarpetArea").value,
+              facing: document.getElementById("propFacing").value,
+            };
+          } else {
+            propertyWizard.step3 = {
+              commSize: document.getElementById("propCommSize").value,
+              washroom: document.getElementById("propCommWashroom").value,
+              parking: document.getElementById("propCommParking").value,
+              suitable: document.getElementById("propCommSuitable").value,
+            };
+          }
+        } else if (step === 4) {
+          addAmenity();
+          propertyWizard.step4 = [...propertyWizard.step4];
+        } else if (step === 5) {
+          const files = document.getElementById("propImages").files;
+          const projectName =
+            document.getElementById("propProjectName").value.trim() ||
+            propertyWizard.step1.title ||
+            "Property";
+          propertyWizard.step5 = [];
+          if (files && files.length) {
+            for (let i = 0; i < files.length; i++) {
+              propertyWizard.step5.push({
+                file: files[i],
+                alt: buildSeoAlt(projectName, i),
+              });
+            }
+          }
+        } else if (step === 6) {
+          propertyWizard.step6 = {
+            description: document.getElementById("propDescriptionFull").value,
+            highlights: document.getElementById("propHighlights").value,
+          };
+        } else if (step === 7) {
+          propertyWizard.step7 = {
+            metaTitle: document.getElementById("propMetaTitle").value,
+            metaDesc: document.getElementById("propMetaDesc").value,
+            tags: document.getElementById("propTags").value,
+          };
+          try {
+            const auth = getAuth();
+            if (!auth || !auth.uid) {
+              showAlert("Session expired. Please login again.", "error");
+              return;
+            }
+            const firstImage = propertyWizard.step5[0]
+              ? propertyWizard.step5[0].file
+              : null;
+            const imageBase64 = firstImage
+              ? await fileToDataURL(firstImage)
+              : null;
+            const payload = {
+              uid: auth.uid,
+              title: propertyWizard.step1.title,
+              description:
+                propertyWizard.step6.description ||
+                propertyWizard.step6.highlights ||
+                "",
+              imageBase64,
+              details: {
+                step1: propertyWizard.step1,
+                step2: propertyWizard.step2,
+                step3: propertyWizard.step3,
+                step4: propertyWizard.step4,
+                step5: propertyWizard.step5.map((img) => ({
+                  name: img.file ? img.file.name : "",
+                  alt: img.alt,
+                })),
+                step6: propertyWizard.step6,
+                step7: propertyWizard.step7,
+              },
+            };
+            const response = await fetch("/api/properties", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+            });
+            const data = await response.json();
+            if (!response.ok || !data.success) {
+              throw new Error(data.message || "Failed to submit listing");
+            }
+            showAlert(
+              "Property submitted successfully. Awaiting admin approval.",
+              "success",
+            );
+            hidePropertyForm();
+            loadProperties();
+          } catch (error) {
+            showAlert(error.message || "Failed to submit listing", "error");
+          }
+          return;
+        }
+        propertyWizardShowStep(step + 1);
+      }
+
+      async function loadProfile() {
+        const auth = getAuth();
+        if (!auth || !auth.uid) {
+          window.location.href = "/auth";
+          return;
+        }
+        const response = await fetch(`/api/auth/profile/${auth.uid}`);
+        const data = await response.json();
+        if (!response.ok || !data.success || !data.user) {
+          window.location.href = "/auth";
+          return;
+        }
+        currentUser = data.user;
+        localStorage.setItem("userData", JSON.stringify(currentUser));
+        const name = currentUser.fullname || "User";
+        document.getElementById("userName").textContent = `Welcome, ${name}`;
+        // avatar: show uploaded image if available, otherwise initial
+        const avatarEl = document.getElementById("userAvatar");
+        if (currentUser.photoURL) {
+          avatarEl.innerHTML = `<img src="${currentUser.photoURL}" alt="avatar" />`;
+        } else {
+          avatarEl.textContent = String(name[0] || "U").toUpperCase();
+        }
+        document.getElementById("profileFullname").textContent = name;
+        document.getElementById("profileEmail").textContent =
+          currentUser.email || "-";
+        document.getElementById("profilePhone").textContent =
+          currentUser.phone || "-";
+        document.getElementById("profilePlan").textContent =
+          currentUser.plan || "basic";
+        document.getElementById("profileCreatedAt").textContent =
+          currentUser.createdAt
+            ? new Date(currentUser.createdAt).toLocaleDateString()
+            : "-";
+        document.getElementById("editFullName").value = name;
+        document.getElementById("editPhone").value = currentUser.phone || "";
+      }
+
+      function renderProperties(props) {
+        const list = document.getElementById("propertiesList");
+        if (!props.length) {
+          list.innerHTML = "<p>You have not added any properties yet.</p>";
+          return;
+        }
+        const latestDeleteRequestByProperty = new Map();
+        deleteRequests.forEach((row) => {
+          const key = String(row.propertyId || "");
+          if (!key || latestDeleteRequestByProperty.has(key)) return;
+          latestDeleteRequestByProperty.set(key, row);
+        });
+        list.innerHTML = props
+          .map((p) => {
+            const status = String(p.approvalStatus || "pending").toLowerCase();
+            const img = p.imageUrl
+              ? `<img src="${p.imageUrl}" alt="property" style="max-width:240px;border-radius:6px;margin-top:8px;"/>`
+              : "";
+            const review = p.reviewNote
+              ? `<p style="font-size:.82rem;color:var(--muted);">Admin note: ${p.reviewNote}</p>`
+              : "";
+            const dis = status !== "approved" ? "disabled" : "";
+            const hint =
+              status !== "approved"
+                ? "<span style='font-size:.78rem;color:var(--muted);'>Enable after approval</span>"
+                : "";
+            const request = latestDeleteRequestByProperty.get(String(p._id));
+            const requestStatus = String(request?.status || "").toLowerCase();
+            const hasPendingRequest = requestStatus === "pending";
+            const requestButtonLabel = hasPendingRequest
+              ? "Delete Request Sent"
+              : "Request to Delete Listing";
+            const requestInfo = request
+              ? `<p style="font-size:.82rem;color:var(--muted);margin-top:8px;">Delete request status: ${statusBadge(request.status || "pending")}${request.adminNote ? `<br/>Admin note: ${escapeHtml(request.adminNote)}` : ""}</p>`
+              : "";
+            return `<div class="property-card"><h4>${p.title || "Untitled Property"}</h4><div>${statusBadge(status)}</div><p>${p.description || ""}</p>${img}${review}<p style="font-size:.82rem;">Leads received: ${Number(p.leadsReceived || 0)}</p><div class="actions" style="align-items:center"><label style="margin:0">Show on homepage</label><input type="checkbox" ${p.showOnHomepage ? "checked" : ""} ${dis} onchange="toggleHomepageVisibility('${p._id}', this.checked)"/>${hint}</div><div class="actions"><button class="btn btn-danger" ${hasPendingRequest ? "disabled" : ""} onclick="requestDeleteListing('${p._id}')">${requestButtonLabel}</button></div>${requestInfo}</div>`;
+          })
+          .join("");
+      }
+
+      async function loadDeleteRequests() {
+        const auth = getAuth();
+        if (!auth || !auth.uid) return;
+        const response = await fetch(
+          `/api/properties/delete-requests/user/${auth.uid}`,
+        );
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          deleteRequests = [];
+          return;
+        }
+        deleteRequests = data.requests || [];
+      }
+
+      async function loadProperties() {
+        const auth = getAuth();
+        if (!auth || !auth.uid) return;
+        const [propertyResp, requestResp] = await Promise.all([
+          fetch(`/api/properties/${auth.uid}`),
+          fetch(`/api/properties/delete-requests/user/${auth.uid}`),
+        ]);
+        const propertyData = await propertyResp.json();
+        const requestData = await requestResp.json();
+
+        if (!propertyResp.ok || !propertyData.success) {
+          showAlert(propertyData.message || "Could not load properties", "error");
+          return;
+        }
+        if (requestResp.ok && requestData.success) {
+          deleteRequests = requestData.requests || [];
+        } else {
+          deleteRequests = [];
+        }
+
+        const props = propertyData.properties || [];
+        const usage = propertyData.usage || {
+          propertiesAdded: props.length,
+          propertiesAllowed: 2,
+          propertiesRemaining: Math.max(2 - props.length, 0),
+        };
+        document.getElementById("propertyUsageInfo").textContent =
+          `Limit: ${usage.propertiesAllowed}, Added: ${usage.propertiesAdded}, Remaining: ${usage.propertiesRemaining}`;
+        renderProperties(props);
+        updateDashboardWidgets(currentPlanKey, props.length);
+      }
+
+      async function requestDeleteListing(propertyId) {
+        const auth = getAuth();
+        if (!auth || !auth.uid) return;
+        const reasonInput = prompt(
+          "Please enter the reason for delete request (optional):",
+          "",
+        );
+        if (reasonInput === null) return;
+
+        const response = await fetch(`/api/properties/${propertyId}/delete-request`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ uid: auth.uid, reason: reasonInput.trim() }),
+        });
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          showAlert(data.message || "Failed to submit delete request", "error");
+          return;
+        }
+        showAlert(data.message || "Delete request sent to admin", "success");
+        await loadDeleteRequests();
+        await loadProperties();
+      }
+      async function toggleHomepageVisibility(propertyId, showOnHomepage) {
+        const auth = getAuth();
+        if (!auth || !auth.uid) return;
+        const response = await fetch(
+          `/api/properties/${propertyId}/homepage-toggle`,
+          {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ uid: auth.uid, showOnHomepage }),
+          },
+        );
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          showAlert(data.message || "Failed to update visibility", "error");
+          loadProperties();
+          return;
+        }
+        showAlert(data.message || "Homepage visibility updated", "success");
+      }
+
+      async function loadLeadCrm() {
+        const auth = getAuth();
+        if (!auth || !auth.uid) return;
+        const response = await fetch(`/api/leads/owner/${auth.uid}`);
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          document.getElementById("leadCrmList").innerHTML =
+            "<p>Unable to load leads.</p>";
+          return;
+        }
+        leadCounts = data.counts || {
+          total: 0,
+          new: 0,
+          contacted: 0,
+          closed: 0,
+        };
+        document.getElementById("leadSummary").textContent =
+          `Total: ${leadCounts.total} | New: ${leadCounts.new} | Contacted: ${leadCounts.contacted} | Closed: ${leadCounts.closed}`;
+        updateDashboardWidgets(
+          currentPlanKey,
+          Number(document.getElementById("listedCount").textContent || 0),
+        );
+        const leads = data.leads || [];
+        if (!leads.length) {
+          document.getElementById("leadCrmList").innerHTML =
+            "<p>No leads received yet.</p>";
+          return;
+        }
+        document.getElementById("leadCrmList").innerHTML =
+          `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Property</th><th>Customer</th><th>Message</th><th>Status</th></tr></thead><tbody>${leads.map((l) => `<tr><td>${new Date(l.createdAt).toLocaleDateString()}</td><td>${l.propertyTitle || "-"}</td><td>${l.customerName || "-"}<br/>${l.customerPhone || "-"}<br/>${l.customerEmail || ""}</td><td>${l.message || "-"}</td><td><select onchange="updateLeadStatus('${l._id}', this.value)"><option value="new" ${l.status === "new" ? "selected" : ""}>new</option><option value="contacted" ${l.status === "contacted" ? "selected" : ""}>contacted</option><option value="closed" ${l.status === "closed" ? "selected" : ""}>closed</option></select></td></tr>`).join("")}</tbody></table></div>`;
+      }
+      async function updateLeadStatus(leadId, status) {
+        const auth = getAuth();
+        if (!auth || !auth.uid) return;
+        const response = await fetch(`/api/leads/${leadId}/status`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ uid: auth.uid, status }),
+        });
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          showAlert(data.message || "Failed to update lead status", "error");
+          return;
+        }
+        loadLeadCrm();
+      }
+
+      function renderHelpQueries() {
+        const wrap = document.getElementById("helpQueryList");
+        if (!wrap) return;
+        if (!helpQueries.length) {
+          wrap.innerHTML = "<p>No queries raised yet.</p>";
+          return;
+        }
+        wrap.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Token</th><th>Date</th><th>Subject</th><th>Status</th><th>Admin Response</th></tr></thead><tbody>${helpQueries
+          .map(
+            (row) => `<tr><td>${escapeHtml(row.queryToken || "-")}</td><td>${row.createdAt ? new Date(row.createdAt).toLocaleDateString() : "-"}</td><td><strong>${escapeHtml(row.subject || "-")}</strong><div style="font-size:.82rem;color:var(--muted);margin-top:4px;">${escapeHtml(row.message || "-")}</div></td><td>${statusBadge(row.status || "open")}</td><td>${escapeHtml(row.adminResponse || "Pending response from admin.")}</td></tr>`,
+          )
+          .join("")}</tbody></table></div>`;
+      }
+
+      async function loadHelpQueries() {
+        const auth = getAuth();
+        if (!auth || !auth.uid) return;
+        const response = await fetch(`/api/help/user/${auth.uid}`);
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          helpQueries = [];
+          renderHelpQueries();
+          return;
+        }
+        helpQueries = data.queries || [];
+        renderHelpQueries();
+      }
+
+      async function submitHelpQuery(event) {
+        event.preventDefault();
+        const auth = getAuth();
+        if (!auth || !auth.uid) return;
+        const subjectInput = document.getElementById("helpSubject");
+        const messageInput = document.getElementById("helpMessage");
+        const subject = subjectInput.value.trim();
+        const message = messageInput.value.trim();
+        if (!subject || !message) {
+          showAlert("Please fill subject and message", "error");
+          return;
+        }
+
+        const response = await fetch("/api/help/query", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ uid: auth.uid, subject, message }),
+        });
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          showAlert(data.message || "Failed to submit query", "error");
+          return;
+        }
+
+        event.target.reset();
+        const token = data.query && data.query.queryToken ? data.query.queryToken : "";
+        showAlert(
+          token
+            ? `Query submitted successfully. Token: ${token}`
+            : "Query submitted successfully.",
+          "success",
+        );
+        await loadHelpQueries();
+      }
+
+      function renderPlans() {
+        const container = document.getElementById("plansContainer");
+        container.innerHTML = "";
+        Object.values(availablePlans).forEach((plan) => {
+          const isCurrent = currentPlanKey === plan.key;
+          const actionLabel = isCurrent
+            ? "Current Plan"
+            : plan.key === "basic"
+              ? "Select Basic"
+              : `Upgrade to ${plan.name}`;
+          const card = document.createElement("div");
+          card.className = `plan-card ${isCurrent ? "current" : ""}`;
+          card.innerHTML = `<div class="plan-title"><span>${plan.name}</span>${isCurrent ? '<span class="current-tag">Current</span>' : ""}</div><div class="plan-price">${toPlanPrice(plan)}</div><p style="font-size:.82rem;margin:6px 0;">Limit: ${plan.propertyLimit} properties</p><p style="font-size:.8rem;color:var(--muted);min-height:32px;">${plan.description || ""}</p><button class="btn btn-gold" style="width:100%;" ${isCurrent ? "disabled" : ""} onclick="selectPlan('${plan.key}')">${actionLabel}</button>`;
+          container.appendChild(card);
+        });
+      }
+
+      async function loadSubscriptionInfo() {
+        const auth = getAuth();
+        if (!auth || !auth.uid) return;
+        const [catalogResp, userResp] = await Promise.all([
+          fetch("/api/plan/catalog"),
+          fetch(`/api/plan/user/${auth.uid}`),
+        ]);
+        if (catalogResp.ok) {
+          const catalogData = await catalogResp.json();
+          if (catalogData.success && Array.isArray(catalogData.plans)) {
+            availablePlans = {};
+            catalogData.plans.forEach((plan) => {
+              availablePlans[plan.key] = plan;
+            });
+          }
+        }
+        if (userResp.ok) {
+          const userData = await userResp.json();
+          if (userData.success) {
+            currentPlanKey =
+              userData.user && userData.user.plan
+                ? userData.user.plan
+                : "basic";
+            const usage = userData.usage || {
+              propertiesAdded: 0,
+              propertiesAllowed: 2,
+              propertiesRemaining: 2,
+            };
+            const planObj =
+              userData.plan ||
+              availablePlans[currentPlanKey] ||
+              fallbackPlans.basic;
+            const planName = planObj.name || currentPlanKey;
+            document.getElementById("profilePlan").textContent = planName;
+            document.getElementById("subscriptionSummary").textContent =
+              `${planName} (${toPlanPrice(planObj)}). Active listings: ${usage.propertiesAdded}/${usage.propertiesAllowed}.`;
+            updateDashboardWidgets(planName, usage.propertiesAdded);
+          }
+        }
+        renderPlans();
+      }
+
+      async function selectPlan(planKey) {
+        const auth = getAuth();
+        if (!auth || !auth.uid) {
+          showAlert("Session expired. Please login again.", "error");
+          return;
+        }
+        try {
+          if (planKey === "basic") {
+            const response = await fetch("/api/plan/select", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ uid: auth.uid, plan: "basic" }),
+            });
+            const data = await response.json();
+            if (!response.ok || !data.success) {
+              throw new Error(data.message || "Failed to update plan");
+            }
+            showAlert(data.message || "Plan updated", "success");
+            await loadSubscriptionInfo();
+            await loadProperties();
+            return;
+          }
+          const orderResponse = await fetch("/api/plan/purchase/order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ uid: auth.uid, plan: planKey }),
+          });
+          const orderData = await orderResponse.json();
+          if (!orderResponse.ok || !orderData.success) {
+            throw new Error(orderData.message || "Unable to start checkout");
+          }
+          if (typeof window.Razorpay !== "function") {
+            throw new Error("Payment gateway unavailable.");
+          }
+          const options = {
+            key: orderData.keyId,
+            amount: orderData.order.amount,
+            currency: orderData.order.currency,
+            name: "Resale Center",
+            description: `${orderData.plan.name} Plan`,
+            order_id: orderData.order.id,
+            prefill: {
+              name:
+                currentUser && currentUser.fullname ? currentUser.fullname : "",
+              email: auth.email || "",
+              contact:
+                currentUser && currentUser.phone ? currentUser.phone : "",
+            },
+            theme: { color: "#C5A059" },
+            handler: async function (paymentResponse) {
+              const verifyResponse = await fetch("/api/plan/purchase/verify", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  uid: auth.uid,
+                  plan: planKey,
+                  razorpay_order_id: paymentResponse.razorpay_order_id,
+                  razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                  razorpay_signature: paymentResponse.razorpay_signature,
+                }),
+              });
+              const verifyData = await verifyResponse.json();
+              if (!verifyResponse.ok || !verifyData.success) {
+                showAlert(
+                  verifyData.message || "Payment verification failed",
+                  "error",
+                );
+                return;
+              }
+              showAlert(
+                verifyData.message || "Plan upgraded successfully",
+                "success",
+              );
+              await loadSubscriptionInfo();
+            },
+          };
+          const rzp = new window.Razorpay(options);
+          rzp.on("payment.failed", function () {
+            showAlert("Payment failed or cancelled", "error");
+          });
+          rzp.open();
+        } catch (error) {
+          showAlert(error.message || "Plan upgrade failed", "error");
+        }
+      }
+
+      function initProfileForms() {
+        document
+          .getElementById("editProfileForm")
+          .addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const auth = getAuth();
+            if (!auth || !auth.uid) return;
+            const fd = new FormData();
+            fd.append("uid", auth.uid);
+            fd.append(
+              "fullname",
+              document.getElementById("editFullName").value.trim(),
+            );
+            fd.append(
+              "phone",
+              document.getElementById("editPhone").value.trim(),
+            );
+            fd.append(
+              "email",
+              currentUser && currentUser.email
+                ? currentUser.email
+                : auth.email || "",
+            );
+            const file = document.getElementById("editProfileImage").files[0];
+            if (file) fd.append("profileImage", file);
+            const response = await fetch("/api/auth/update-profile", {
+              method: "POST",
+              body: fd,
+            });
+            const data = await response.json();
+            if (!response.ok || !data.success) {
+              showAlert(data.message || "Profile update failed", "error");
+              return;
+            }
+            showAlert("Profile updated successfully", "success");
+            await loadProfile();
+          });
+        document
+          .getElementById("changePasswordForm")
+          .addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const auth = getAuth();
+            if (!auth || !auth.uid) return;
+            const currentPassword =
+              document.getElementById("currentPassword").value;
+            const newPassword = document.getElementById("newPassword").value;
+            const confirmPassword =
+              document.getElementById("confirmPassword").value;
+            if (newPassword !== confirmPassword) {
+              showAlert("Passwords do not match", "error");
+              return;
+            }
+            const response = await fetch("/api/auth/update-password", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                uid: auth.uid,
+                currentPassword,
+                newPassword,
+              }),
+            });
+            const data = await response.json();
+            if (!response.ok || !data.success) {
+              showAlert(data.message || "Password update failed", "error");
+              return;
+            }
+            e.target.reset();
+              showAlert("Password updated", "success");
+          });
+      }
+
+      function initHelpQueryForm() {
+        const form = document.getElementById("helpQueryForm");
+        if (!form) return;
+        form.addEventListener("submit", submitHelpQuery);
+      }
+
+      window.showSection = showSection;
+      window.handleLogout = handleLogout;
+      window.propertyWizardNext = propertyWizardNext;
+      window.propertyWizardPrev = propertyWizardPrev;
+      window.hidePropertyForm = hidePropertyForm;
+      window.requestDeleteListing = requestDeleteListing;
+      window.toggleHomepageVisibility = toggleHomepageVisibility;
+      window.updateLeadStatus = updateLeadStatus;
+      window.selectPlan = selectPlan;
+      window.setCurrentCoordinates = setCurrentCoordinates;
+      window.addAmenity = addAmenity;
+      window.removeAmenity = removeAmenity;
+      window.handleImageFilesChanged = handleImageFilesChanged;
+
+      window.addEventListener("load", async () => {
+        const auth = getAuth();
+        if (!auth || !auth.uid) {
+          window.location.href = "/auth";
+          return;
+        }
+        document
+          .getElementById("sidebarToggleBtn")
+          .addEventListener("click", toggleSidebar);
+        document
+          .getElementById("sidebarBackdrop")
+          .addEventListener("click", () => setSidebarOpen(false));
+        window.addEventListener("resize", () => {
+          if (!isMobileView()) setSidebarOpen(false);
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") setSidebarOpen(false);
+        });
+        initWizardHtml();
+        document
+          .getElementById("showPropertyFormBtn")
+          .addEventListener("click", showPropertyForm);
+        initProfileForms();
+        initHelpQueryForm();
+        await loadProfile();
+        await loadSubscriptionInfo();
+        await loadProperties();
+        await loadLeadCrm();
+        await loadHelpQueries();
+      });
+    </script>
+  </body>
+</html>

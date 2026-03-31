@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --gold: #c5a059;
+        --dark: #1a1a1a;
+        --bg: #f5f6f8;
+        --white: #ffffff;
+        --text-main: #2c3e50;
+        --text-muted: #7f8c8d;
+        --border: #e8eaef;
+        --error: #d9534f;
+        --success: #4caf50;
+        --warning: #f39c12;
+        --font-heading: "Playfair Display", serif;
+        --font-body: "Montserrat", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        background: var(--bg);
+        color: var(--text-main);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-heading);
+        margin-top: 0;
+        color: var(--dark);
+      }
+
+      .dashboard-container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        width: 280px;
+        background: var(--white);
+        border-right: 1px solid var(--border);
+        padding: 30px 24px;
+        box-sizing: border-box;
+      }
+
+      .sidebar h2 {
+        font-size: 1.3rem;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 16px;
+        margin-bottom: 26px;
+      }
+
+      .sidebar nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .sidebar nav a {
+        display: block;
+        color: var(--text-muted);
+        text-decoration: none;
+        padding: 11px 14px;
+        border-radius: 6px;
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+      }
+
+      .sidebar nav a:hover,
+      .sidebar nav a.active {
+        color: var(--gold);
+        background: rgba(197, 160, 89, 0.1);
+      }
+
+      .sidebar nav a i {
+        width: 20px;
+        margin-right: 10px;
+      }
+
+      .btn-logout {
+        color: var(--error) !important;
+      }
+
+      .main-content {
+        flex: 1;
+        padding: 32px;
+      }
+
+      .header {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+
+      .header h1 {
+        margin: 0;
+        font-size: 1.7rem;
+      }
+
+      .content-section {
+        display: none;
+      }
+
+      .content-section.active {
+        display: block;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+
+      .stat-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 16px;
+      }
+
+      .stat-card h3 {
+        font-family: var(--font-body);
+        margin: 0 0 8px;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        letter-spacing: 1px;
+      }
+
+      .stat-card .number {
+        font-family: var(--font-heading);
+        font-size: 2rem;
+      }
+
+      .card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 24px;
+        margin-bottom: 20px;
+      }
+
+      .alert {
+        padding: 11px 14px;
+        border-radius: 6px;
+        margin-bottom: 16px;
+        font-size: 0.9rem;
+        display: none;
+      }
+
+      .alert-success {
+        display: block;
+        background: rgba(76, 175, 80, 0.12);
+        color: #2e6f32;
+      }
+
+      .alert-error {
+        display: block;
+        background: rgba(217, 83, 79, 0.12);
+        color: #8c2d2b;
+      }
+
+      .form-group {
+        margin-bottom: 14px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 0.84rem;
+        color: var(--text-main);
+      }
+
+      .form-group input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+      }
+
+      .btn {
+        border: none;
+        border-radius: 6px;
+        padding: 9px 14px;
+        cursor: pointer;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+      }
+
+      .btn-gold {
+        background: var(--gold);
+        color: var(--white);
+      }
+
+      .btn-danger {
+        background: var(--error);
+        color: var(--white);
+      }
+
+      .btn-secondary {
+        background: #4f6070;
+        color: var(--white);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 10px 8px;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.88rem;
+        vertical-align: top;
+      }
+
+      th {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+      }
+
+      .status-badge {
+        display: inline-block;
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.6px;
+      }
+
+      .status-pending {
+        background: rgba(243, 156, 18, 0.15);
+        color: #8a6a18;
+      }
+
+      .status-approved {
+        background: rgba(76, 175, 80, 0.15);
+        color: #2f7032;
+      }
+
+      .status-rejected {
+        background: rgba(217, 83, 79, 0.15);
+        color: #8b2f2c;
+      }
+
+      .status-new {
+        background: rgba(49, 130, 206, 0.15);
+        color: #1f4f83;
+      }
+
+      .status-contacted {
+        background: rgba(76, 175, 80, 0.15);
+        color: #2f7032;
+      }
+
+      .status-closed {
+        background: rgba(127, 140, 141, 0.2);
+        color: #5a6768;
+      }
+      .status-open {
+        background: rgba(49, 130, 206, 0.15);
+        color: #1f4f83;
+      }
+      .status-in_progress {
+        background: rgba(243, 156, 18, 0.15);
+        color: #8a6a18;
+      }
+      .status-resolved {
+        background: rgba(76, 175, 80, 0.15);
+        color: #2f7032;
+      }
+
+      @media (max-width: 980px) {
+        .dashboard-container {
+          flex-direction: column;
+        }
+        .sidebar {
+          width: 100%;
+        }
+        .main-content {
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <h2>Admin Panel</h2>
+        <nav>
+          <ul>
+            <li>
+              <a class="active" onclick="showSection('dashboard', this)">
+                <i class="fas fa-chart-line"></i> Dashboard
+              </a>
+            </li>
+            <li>
+              <a onclick="showSection('manageUsers', this)">
+                <i class="fas fa-users-cog"></i> Manage Users
+              </a>
+            </li>
+            <li>
+              <a onclick="showSection('approvalQueue', this)">
+                <i class="fas fa-user-shield"></i> Admin Approval
+              </a>
+            </li>
+            <li>
+              <a onclick="showSection('featuredProperties', this)">
+                <i class="fas fa-star"></i> Featured Property
+              </a>
+            </li>
+            <li>
+              <a onclick="showSection('leadCrm', this)">
+                <i class="fas fa-address-book"></i> Lead CRM
+              </a>
+            </li>
+            <li>
+              <a onclick="showSection('deleteRequests', this)">
+                <i class="fas fa-trash-can"></i> Delete Requests
+              </a>
+            </li>
+            <li>
+              <a onclick="showSection('helpQueries', this)">
+                <i class="fas fa-life-ring"></i> User Queries
+              </a>
+            </li>
+            <li>
+              <a onclick="showSection('subscriptionPlans', this)">
+                <i class="fas fa-gem"></i> Subscription Details
+              </a>
+            </li>
+            <li>
+              <a onclick="showSection('viewStats', this)">
+                <i class="fas fa-chart-pie"></i> Statistics
+              </a>
+            </li>
+            <li>
+              <a href="#" id="adminLogoutBtn" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Logout
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <div id="alertBox" class="alert"></div>
+
+        <div class="header">
+          <h1>System Administration</h1>
+          <div>Logged in as: <strong id="adminName">Admin</strong></div>
+        </div>
+
+        <section id="dashboard" class="content-section active">
+          <div class="stats">
+            <div class="stat-card">
+              <h3>Total Users</h3>
+              <div class="number" id="statTotalUsers">0</div>
+            </div>
+            <div class="stat-card">
+              <h3>Pending Approval</h3>
+              <div class="number" id="statPendingApprovals">0</div>
+            </div>
+            <div class="stat-card">
+              <h3>Featured Properties</h3>
+              <div class="number" id="statFeaturedProps">0</div>
+            </div>
+            <div class="stat-card">
+              <h3>Total Leads</h3>
+              <div class="number" id="statTotalLeads">0</div>
+            </div>
+            <div class="stat-card">
+              <h3>New Leads</h3>
+              <div class="number" id="statNewLeads">0</div>
+            </div>
+            <div class="stat-card">
+              <h3>Pending Delete Requests</h3>
+              <div class="number" id="statPendingDeleteReq">0</div>
+            </div>
+            <div class="stat-card">
+              <h3>Open User Queries</h3>
+              <div class="number" id="statOpenUserQueries">0</div>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Overview</h2>
+            <p>
+              Use the side menu to manage users, moderate property listings,
+              maintain featured properties, track leads, handle delete requests,
+              review user queries, and manage subscription plans.
+            </p>
+          </div>
+        </section>
+
+        <section id="manageUsers" class="content-section">
+          <div class="card">
+            <h2>Manage Users</h2>
+            <p>
+              Suspending a user will permanently delete user data from database
+              (profile, properties, leads, and subscription records).
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Plan</th>
+                    <th>Properties</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                  <tr>
+                    <td colspan="6">Loading users...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="approvalQueue" class="content-section">
+          <div class="card">
+            <h2>Admin Approval Queue</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Property</th>
+                    <th>Owner</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="approvalTableBody">
+                  <tr>
+                    <td colspan="5">Loading approval queue...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="featuredProperties" class="content-section">
+          <div class="card">
+            <h2>Featured Property</h2>
+            <p>Only approved properties can be featured on homepage.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Property</th>
+                    <th>Owner</th>
+                    <th>Approved</th>
+                    <th>Homepage</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="featuredTableBody">
+                  <tr>
+                    <td colspan="5">Loading featured properties...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="leadCrm" class="content-section">
+          <div class="card">
+            <h2>Lead CRM</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Property</th>
+                    <th>Customer</th>
+                    <th>Owner</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="leadTableBody">
+                  <tr>
+                    <td colspan="5">Loading leads...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="deleteRequests" class="content-section">
+          <div class="card">
+            <h2>Listing Delete Requests</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Property</th>
+                    <th>User</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="deleteRequestTableBody">
+                  <tr>
+                    <td colspan="6">Loading delete requests...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="helpQueries" class="content-section">
+          <div class="card">
+            <h2>User Help Queries</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Token</th>
+                    <th>Date</th>
+                    <th>User</th>
+                    <th>Subject & Message</th>
+                    <th>Status</th>
+                    <th>Admin Response</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="helpQueryTableBody">
+                  <tr>
+                    <td colspan="7">Loading help queries...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="subscriptionPlans" class="content-section">
+          <div class="card">
+            <h2>User Subscription Plan Details</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Plan</th>
+                    <th>Limit</th>
+                    <th>Properties Used</th>
+                    <th>Remaining</th>
+                  </tr>
+                </thead>
+                <tbody id="subscriptionTableBody">
+                  <tr>
+                    <td colspan="6">Loading subscription details...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+
+        <section id="viewStats" class="content-section">
+          <div class="card">
+            <h2>Statistics</h2>
+            <div id="statsContent">Loading statistics...</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const PLAN_LIMITS = {
+        basic: 2,
+        silver: 4,
+        gold: 7,
+        pro: 12,
+        free: 2,
+        standard: 7,
+        premium: 12,
+      };
+
+      const state = {
+        users: [],
+        properties: [],
+        leads: [],
+        deleteRequests: [],
+        helpQueries: [],
+        stats: {},
+      };
+
+      window.showSection = function (sectionId, element) {
+        document.querySelectorAll(".content-section").forEach((section) => {
+          section.classList.remove("active");
+        });
+        document.querySelectorAll(".sidebar nav a").forEach((link) => {
+          link.classList.remove("active");
+        });
+        const target = document.getElementById(sectionId);
+        if (target) target.classList.add("active");
+        if (element) element.classList.add("active");
+      };
+
+      function showAlert(message, type = "success") {
+        const box = document.getElementById("alertBox");
+        box.className = `alert alert-${type}`;
+        box.textContent = message;
+      }
+
+      function getAdminUid() {
+        return localStorage.getItem("adminUid");
+      }
+
+      function withAdminQuery(path) {
+        const adminUid = getAdminUid();
+        const sep = path.includes("?") ? "&" : "?";
+        return `${path}${sep}adminUid=${encodeURIComponent(adminUid || "")}`;
+      }
+
+      async function fetchJson(path, options = {}) {
+        const method = (options.method || "GET").toUpperCase();
+        const headers = options.headers ? { ...options.headers } : {};
+        let url = path;
+        const adminUid = getAdminUid();
+        let body = options.body;
+
+        if (method === "GET") {
+          url = withAdminQuery(path);
+        } else {
+          headers["Content-Type"] =
+            headers["Content-Type"] || "application/json";
+          if (headers["Content-Type"].includes("application/json")) {
+            let payload = {};
+            if (body) {
+              payload = typeof body === "string" ? JSON.parse(body) : body;
+            }
+            if (!payload.adminUid) payload.adminUid = adminUid;
+            body = JSON.stringify(payload);
+          }
+        }
+
+        const response = await fetch(url, {
+          ...options,
+          headers,
+          body,
+        });
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || "Request failed");
+        }
+        return data;
+      }
+
+      function statusBadge(status) {
+        const key = String(status || "pending").toLowerCase();
+        const label = key.replace(/_/g, " ");
+        return `<span class="status-badge status-${key}">${label}</span>`;
+      }
+
+      function planLabel(user) {
+        return (
+          user.planDetails?.name || String(user.plan || "basic").toUpperCase()
+        );
+      }
+
+      function planLimit(user) {
+        return (
+          Number(user.planDetails?.propertyLimit) ||
+          PLAN_LIMITS[String(user.plan || "basic").toLowerCase()] ||
+          2
+        );
+      }
+
+      function propertyCountByUid() {
+        const counts = {};
+        state.properties.forEach((p) => {
+          counts[p.uid] = (counts[p.uid] || 0) + 1;
+        });
+        return counts;
+      }
+
+      function renderDashboard() {
+        const totalUsers = Number(
+          state.stats.totalUsers || state.users.length || 0,
+        );
+        const pendingProps = Number(
+          state.stats.pendingProperties ||
+            state.properties.filter((p) => p.approvalStatus === "pending")
+              .length ||
+            0,
+        );
+        const featuredProps = Number(
+          state.stats.featuredProperties ||
+            state.properties.filter((p) => p.showOnHomepage === true).length ||
+            0,
+        );
+        const totalLeads = Number(
+          state.stats.totalLeads || state.leads.length || 0,
+        );
+        const newLeads = Number(
+          state.stats.newLeads ||
+            state.leads.filter((l) => String(l.status).toLowerCase() === "new")
+              .length ||
+            0,
+        );
+        const pendingDeleteRequests = Number(
+          state.deleteRequests.filter(
+            (row) => String(row.status).toLowerCase() === "pending",
+          ).length || 0,
+        );
+        const openHelpQueries = Number(
+          state.helpQueries.filter(
+            (row) => String(row.status).toLowerCase() !== "resolved",
+          ).length || 0,
+        );
+
+        document.getElementById("statTotalUsers").textContent =
+          String(totalUsers);
+        document.getElementById("statPendingApprovals").textContent =
+          String(pendingProps);
+        document.getElementById("statFeaturedProps").textContent =
+          String(featuredProps);
+        document.getElementById("statTotalLeads").textContent =
+          String(totalLeads);
+        document.getElementById("statNewLeads").textContent = String(newLeads);
+        document.getElementById("statPendingDeleteReq").textContent = String(
+          pendingDeleteRequests,
+        );
+        document.getElementById("statOpenUserQueries").textContent =
+          String(openHelpQueries);
+      }
+
+      function renderUsers() {
+        const tbody = document.getElementById("usersTableBody");
+        const counts = propertyCountByUid();
+        const users = state.users.filter((u) => u.role === "user");
+
+        if (!users.length) {
+          tbody.innerHTML = "<tr><td colspan='6'>No users found</td></tr>";
+          return;
+        }
+
+        tbody.innerHTML = users
+          .map((u) => {
+            const propCount = Number(counts[u.uid] || 0);
+            return `
+              <tr>
+                <td>${u.fullname || "-"}</td>
+                <td>${u.email || "-"}</td>
+                <td>${u.phone || "-"}</td>
+                <td>${planLabel(u)}</td>
+                <td>${propCount}</td>
+                <td>
+                  <button class="btn btn-danger" onclick="suspendUser('${u._id}', '${(u.fullname || u.email || "user").replace(/'/g, "\\'")}')">
+                    Suspend
+                  </button>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      function renderApprovalQueue() {
+        const tbody = document.getElementById("approvalTableBody");
+        const pending = state.properties.filter(
+          (p) => p.approvalStatus === "pending",
+        );
+        if (!pending.length) {
+          tbody.innerHTML = "<tr><td colspan='5'>No pending listings</td></tr>";
+          return;
+        }
+        tbody.innerHTML = pending
+          .map(
+            (p) => `
+              <tr>
+                <td>${p.title || "-"}</td>
+                <td>${p.owner?.fullname || p.uid}</td>
+                <td>${p.description || "-"}</td>
+                <td>${statusBadge(p.approvalStatus)}</td>
+                <td>
+                  <button class="btn btn-gold" onclick="reviewListing('${p._id}', 'approved')">Approve</button>
+                  <button class="btn btn-danger" onclick="reviewListing('${p._id}', 'rejected')">Reject</button>
+                </td>
+              </tr>
+            `,
+          )
+          .join("");
+      }
+
+      function renderFeaturedProperties() {
+        const tbody = document.getElementById("featuredTableBody");
+        const approved = state.properties.filter(
+          (p) => p.approvalStatus === "approved",
+        );
+        if (!approved.length) {
+          tbody.innerHTML =
+            "<tr><td colspan='5'>No approved properties available</td></tr>";
+          return;
+        }
+        tbody.innerHTML = approved
+          .map(
+            (p) => `
+              <tr>
+                <td>${p.title || "-"}</td>
+                <td>${p.owner?.fullname || p.uid}</td>
+                <td>${statusBadge(p.approvalStatus)}</td>
+                <td>${p.showOnHomepage ? "Featured" : "Not Featured"}</td>
+                <td>
+                  <button class="btn btn-secondary" onclick="toggleFeatured('${p._id}', ${p.showOnHomepage ? "false" : "true"})">
+                    ${p.showOnHomepage ? "Unfeature" : "Feature"}
+                  </button>
+                </td>
+              </tr>
+            `,
+          )
+          .join("");
+      }
+
+      function renderLeads() {
+        const tbody = document.getElementById("leadTableBody");
+        if (!state.leads.length) {
+          tbody.innerHTML = "<tr><td colspan='5'>No leads found</td></tr>";
+          return;
+        }
+        tbody.innerHTML = state.leads
+          .map(
+            (lead) => `
+              <tr>
+                <td>${new Date(lead.createdAt).toLocaleDateString()}</td>
+                <td>${lead.propertyTitle || "-"}</td>
+                <td>
+                  <div>${lead.customerName || "-"}</div>
+                  <div>${lead.customerPhone || "-"}</div>
+                  <div>${lead.customerEmail || ""}</div>
+                </td>
+                <td>${lead.propertyOwner?.fullname || "-"}</td>
+                <td>${statusBadge(lead.status || "new")}</td>
+              </tr>
+            `,
+          )
+          .join("");
+      }
+
+      function renderDeleteRequests() {
+        const tbody = document.getElementById("deleteRequestTableBody");
+        if (!state.deleteRequests.length) {
+          tbody.innerHTML = "<tr><td colspan='6'>No delete requests found</td></tr>";
+          return;
+        }
+        tbody.innerHTML = state.deleteRequests
+          .map((row) => {
+            const isPending = String(row.status).toLowerCase() === "pending";
+            return `
+              <tr>
+                <td>${row.createdAt ? new Date(row.createdAt).toLocaleDateString() : "-"}</td>
+                <td>${row.propertyTitle || "-"}</td>
+                <td>
+                  <div>${row.user?.fullname || "-"}</div>
+                  <div>${row.user?.email || ""}</div>
+                </td>
+                <td>${row.reason || "-"}</td>
+                <td>${statusBadge(row.status || "pending")}</td>
+                <td>
+                  <button class="btn btn-gold" ${isPending ? "" : "disabled"} onclick="adminReviewDeleteRequest('${row._id}', 'approved')">Approve</button>
+                  <button class="btn btn-danger" ${isPending ? "" : "disabled"} onclick="adminReviewDeleteRequest('${row._id}', 'rejected')">Reject</button>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      function renderHelpQueries() {
+        const tbody = document.getElementById("helpQueryTableBody");
+        if (!state.helpQueries.length) {
+          tbody.innerHTML = "<tr><td colspan='7'>No help queries found</td></tr>";
+          return;
+        }
+        tbody.innerHTML = state.helpQueries
+          .map(
+            (row) => `
+              <tr>
+                <td>${row.queryToken || "-"}</td>
+                <td>${row.createdAt ? new Date(row.createdAt).toLocaleDateString() : "-"}</td>
+                <td>
+                  <div>${row.user?.fullname || "-"}</div>
+                  <div>${row.user?.email || ""}</div>
+                </td>
+                <td>
+                  <div><strong>${row.subject || "-"}</strong></div>
+                  <div>${row.message || "-"}</div>
+                </td>
+                <td>${statusBadge(row.status || "open")}</td>
+                <td>${row.adminResponse || "-"}</td>
+                <td>
+                  <button class="btn btn-secondary" onclick="adminUpdateHelpQuery('${row._id}', '${String(row.status || "open").toLowerCase()}')">Update</button>
+                </td>
+              </tr>
+            `,
+          )
+          .join("");
+      }
+
+      function renderSubscriptionDetails() {
+        const tbody = document.getElementById("subscriptionTableBody");
+        const counts = propertyCountByUid();
+        const users = state.users.filter((u) => u.role === "user");
+        if (!users.length) {
+          tbody.innerHTML =
+            "<tr><td colspan='6'>No subscription data found</td></tr>";
+          return;
+        }
+        tbody.innerHTML = users
+          .map((u) => {
+            const used = Number(counts[u.uid] || 0);
+            const limit = planLimit(u);
+            const remaining = Math.max(limit - used, 0);
+            return `
+              <tr>
+                <td>${u.fullname || "-"}</td>
+                <td>${u.email || "-"}</td>
+                <td>${planLabel(u)}</td>
+                <td>${limit}</td>
+                <td>${used}</td>
+                <td>${remaining}</td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      function renderStatsSection() {
+        const s = state.stats || {};
+        document.getElementById("statsContent").innerHTML = `
+          <div class="stats">
+            <div class="stat-card"><h3>Total Users</h3><div class="number">${Number(s.totalUsers || 0)}</div></div>
+            <div class="stat-card"><h3>Verified Users</h3><div class="number">${Number(s.verifiedUsers || 0)}</div></div>
+            <div class="stat-card"><h3>Unverified Users</h3><div class="number">${Number(s.unverifiedUsers || 0)}</div></div>
+            <div class="stat-card"><h3>Total Properties</h3><div class="number">${Number(s.totalProperties || 0)}</div></div>
+            <div class="stat-card"><h3>Pending Approvals</h3><div class="number">${Number(s.pendingProperties || 0)}</div></div>
+            <div class="stat-card"><h3>Featured Properties</h3><div class="number">${Number(s.featuredProperties || 0)}</div></div>
+            <div class="stat-card"><h3>Total Leads</h3><div class="number">${Number(s.totalLeads || 0)}</div></div>
+            <div class="stat-card"><h3>New Leads</h3><div class="number">${Number(s.newLeads || 0)}</div></div>
+            <div class="stat-card"><h3>Admin Created Users</h3><div class="number">${Number(s.adminCreatedUsers || 0)}</div></div>
+          </div>
+        `;
+      }
+
+      async function loadUsers() {
+        const data = await fetchJson("/api/auth/all-users");
+        state.users = data.users || [];
+      }
+
+      async function loadProperties() {
+        const data = await fetchJson("/api/properties/admin/all");
+        state.properties = data.properties || [];
+      }
+
+      async function loadLeads() {
+        const data = await fetchJson("/api/leads/admin/all");
+        state.leads = data.leads || [];
+      }
+
+      async function loadDeleteRequests() {
+        const data = await fetchJson("/api/properties/delete-requests/admin/all");
+        state.deleteRequests = data.requests || [];
+      }
+
+      async function loadHelpQueries() {
+        const data = await fetchJson("/api/help/admin/all");
+        state.helpQueries = data.queries || [];
+      }
+
+      async function loadStats() {
+        const data = await fetchJson("/api/auth/statistics");
+        state.stats = data.stats || {};
+      }
+
+      async function refreshAllData() {
+        await Promise.all([
+          loadUsers(),
+          loadProperties(),
+          loadLeads(),
+          loadDeleteRequests(),
+          loadHelpQueries(),
+          loadStats(),
+        ]);
+        renderDashboard();
+        renderUsers();
+        renderApprovalQueue();
+        renderFeaturedProperties();
+        renderLeads();
+        renderDeleteRequests();
+        renderHelpQueries();
+        renderSubscriptionDetails();
+        renderStatsSection();
+      }
+
+      window.suspendUser = async function (userId, displayName) {
+        const ok = confirm(
+          `Suspend ${displayName}?\n\nThis will permanently delete user data from DB.`,
+        );
+        if (!ok) return;
+
+        try {
+          await fetchJson(`/api/auth/delete-user/${userId}`, {
+            method: "DELETE",
+            body: {},
+          });
+          showAlert("User suspended and data deleted successfully.", "success");
+          await refreshAllData();
+        } catch (error) {
+          showAlert(error.message, "error");
+        }
+      };
+
+      window.reviewListing = async function (propertyId, status) {
+        try {
+          const reviewNote =
+            status === "rejected"
+              ? prompt("Enter rejection reason (optional):", "") || ""
+              : "";
+          await fetchJson(`/api/properties/${propertyId}/review`, {
+            method: "PATCH",
+            body: { status, reviewNote },
+          });
+          showAlert(`Listing ${status} successfully.`, "success");
+          await refreshAllData();
+        } catch (error) {
+          showAlert(error.message, "error");
+        }
+      };
+
+      window.adminReviewDeleteRequest = async function (requestId, status) {
+        try {
+          const adminNote =
+            status === "rejected"
+              ? prompt("Enter rejection reason (optional):", "") || ""
+              : "";
+          await fetchJson(`/api/properties/delete-requests/${requestId}/review`, {
+            method: "PATCH",
+            body: { status, adminNote },
+          });
+          showAlert(
+            status === "approved"
+              ? "Delete request approved and listing removed."
+              : "Delete request rejected.",
+            "success",
+          );
+          await refreshAllData();
+        } catch (error) {
+          showAlert(error.message, "error");
+        }
+      };
+
+      window.adminUpdateHelpQuery = async function (queryId, currentStatus) {
+        const requestedStatus = prompt(
+          "Set query status: open, in_progress, resolved",
+          currentStatus || "open",
+        );
+        if (requestedStatus === null) return;
+        const normalizedStatus = String(requestedStatus || "")
+          .trim()
+          .toLowerCase();
+        if (!["open", "in_progress", "resolved"].includes(normalizedStatus)) {
+          showAlert("Invalid status. Use open, in_progress or resolved.", "error");
+          return;
+        }
+        const adminResponse = prompt("Enter admin response (optional):", "");
+        if (adminResponse === null) return;
+
+        try {
+          await fetchJson(`/api/help/admin/${queryId}`, {
+            method: "PATCH",
+            body: {
+              status: normalizedStatus,
+              adminResponse,
+            },
+          });
+          showAlert("Help query updated.", "success");
+          await refreshAllData();
+        } catch (error) {
+          showAlert(error.message, "error");
+        }
+      };
+
+      window.toggleFeatured = async function (propertyId, nextState) {
+        try {
+          await fetchJson(
+            `/api/properties/${propertyId}/admin-homepage-toggle`,
+            {
+              method: "PATCH",
+              body: {
+                showOnHomepage: nextState === true || nextState === "true",
+              },
+            },
+          );
+          showAlert("Featured property status updated.", "success");
+          await refreshAllData();
+        } catch (error) {
+          showAlert(error.message, "error");
+        }
+      };
+
+      window.addEventListener("load", async () => {
+        const adminUid = getAdminUid();
+        if (!adminUid) {
+          window.location.href = "/admin-portal";
+          return;
+        }
+
+        const adminEmail = localStorage.getItem("adminEmail");
+        if (adminEmail) {
+          document.getElementById("adminName").textContent = adminEmail;
+        }
+
+        document
+          .getElementById("adminLogoutBtn")
+          .addEventListener("click", (e) => {
+            e.preventDefault();
+            localStorage.removeItem("adminToken");
+            localStorage.removeItem("adminUid");
+            localStorage.removeItem("adminEmail");
+            window.location.href = "/admin-portal";
+          });
+
+        try {
+          await refreshAllData();
+        } catch (error) {
+          showAlert(error.message || "Failed to load admin dashboard", "error");
+        }
+      });
+    </script>
+  </body>
+</html>

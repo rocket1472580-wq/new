@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Portal - Real Estate</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .admin-container {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .admin-box {
+        background: white;
+        padding: 50px;
+        border-radius: 15px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        width: 100%;
+        max-width: 450px;
+      }
+
+      .admin-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .admin-header h1 {
+        color: #2c3e50;
+        margin: 0;
+        font-size: 32px;
+      }
+
+      .admin-header p {
+        color: #e74c3c;
+        margin: 10px 0 0 0;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 10px;
+        color: #2c3e50;
+        font-weight: 600;
+        font-size: 15px;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 14px;
+        border: 2px solid #bdc3c7;
+        border-radius: 5px;
+        font-size: 15px;
+        box-sizing: border-box;
+        transition: all 0.3s;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: #e74c3c;
+        box-shadow: 0 0 8px rgba(231, 76, 60, 0.3);
+      }
+
+      .btn-admin {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #e74c3c, #c0392b);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .btn-admin:hover {
+        background: linear-gradient(135deg, #c0392b, #a93226);
+        box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+      }
+
+      .btn-admin:disabled {
+        background: #95a5a6;
+        cursor: not-allowed;
+      }
+
+      .message {
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        display: none;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .message.error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+        display: block;
+      }
+
+      .message.success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+        display: block;
+      }
+
+      .security-notice {
+        background: #fff3cd;
+        border: 2px solid #ffc107;
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 30px;
+        font-size: 13px;
+        color: #856404;
+        line-height: 1.6;
+      }
+
+      .security-notice strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+
+      .back-link {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 13px;
+      }
+
+      .back-link a {
+        color: #3498db;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .back-link a:hover {
+        text-decoration: underline;
+      }
+
+      .locked-icon {
+        font-size: 48px;
+        color: #e74c3c;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      .user-management {
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 2px solid #ecf0f1;
+      }
+
+      .user-management h2 {
+        color: #2c3e50;
+        font-size: 18px;
+        margin-bottom: 20px;
+      }
+
+      .users-list {
+        max-height: 300px;
+        overflow-y: auto;
+        background: #f8f9fa;
+        border-radius: 5px;
+        padding: 10px;
+        display: none;
+      }
+
+      .user-item {
+        background: white;
+        padding: 12px;
+        margin-bottom: 8px;
+        border-radius: 3px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-left: 4px solid #3498db;
+        font-size: 13px;
+      }
+
+      .user-info {
+        flex: 1;
+      }
+
+      .user-email {
+        color: #2c3e50;
+        font-weight: 600;
+        margin-bottom: 3px;
+      }
+
+      .user-name {
+        color: #7f8c8d;
+        font-size: 12px;
+      }
+
+      .btn-delete {
+        background: #e74c3c;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 3px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+        transition: background 0.3s;
+      }
+
+      .btn-delete:hover {
+        background: #c0392b;
+      }
+
+      .loading {
+        display: none;
+      }
+
+      .loading.show {
+        display: inline-block;
+      }
+
+      .review-section {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #ecf0f1;
+      }
+
+      .review-card {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 14px;
+        margin-bottom: 10px;
+      }
+
+      .review-meta {
+        color: #7f8c8d;
+        font-size: 12px;
+        margin-top: 6px;
+      }
+
+      .status-chip {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .status-pending {
+        background: #fff4d6;
+        color: #8a6d1a;
+      }
+
+      .status-approved {
+        background: #d8f5e3;
+        color: #1e7f4f;
+      }
+
+      .status-rejected {
+        background: #fbe1e1;
+        color: #9b2c2c;
+      }
+
+      .status-new {
+        background: #e7f1ff;
+        color: #1e5aa8;
+      }
+
+      .status-contacted {
+        background: #e7f8ef;
+        color: #236b46;
+      }
+
+      .status-closed {
+        background: #ececec;
+        color: #555;
+      }
+
+      .action-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .btn-approve {
+        background: #2ecc71;
+      }
+
+      .btn-reject {
+        background: #e74c3c;
+      }
+
+      .btn-small {
+        border: none;
+        color: white;
+        padding: 6px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .lead-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+
+      .lead-table th,
+      .lead-table td {
+        border-bottom: 1px solid #dfe6e9;
+        padding: 8px 6px;
+        text-align: left;
+        vertical-align: top;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="admin-container">
+      <div class="admin-box">
+        <div class="locked-icon">🔐</div>
+
+        <div class="admin-header">
+          <h1>Admin Portal</h1>
+          <p>Restricted Access Only</p>
+        </div>
+
+        <div class="security-notice">
+          <strong>⚠️ Security Notice</strong>
+          This portal is for administrators only. Unauthorized access is
+          monitored and logged.
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <!-- Admin Login Form -->
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label for="adminEmail">Admin Email</label>
+            <input
+              type="email"
+              id="adminEmail"
+              placeholder="admin@example.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <input
+              type="password"
+              id="adminPassword"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-admin">
+            Login as Admin
+            <span class="loading"></span>
+          </button>
+        </form>
+
+        <!-- User Management Panel (shown after login) -->
+        <div
+          id="userManagementPanel"
+          class="user-management"
+          style="display: none"
+        >
+          <h2>👥 User Management</h2>
+          <p style="color: #7f8c8d; font-size: 13px; margin-bottom: 15px">
+            Total Users: <strong id="userCount">0</strong>
+          </p>
+
+          <div class="users-list" id="usersList"></div>
+
+          <button
+            type="button"
+            class="btn-admin"
+            onclick="loadUsers()"
+            style="margin-top: 15px"
+          >
+            🔄 Refresh Users
+          </button>
+
+          <button
+            type="button"
+            class="btn-admin"
+            onclick="logoutAdmin()"
+            style="margin-top: 10px; background: #95a5a6"
+          >
+            Logout
+          </button>
+
+          <div class="review-section">
+            <h2>Listing Review Queue</h2>
+            <p style="color: #7f8c8d; font-size: 13px; margin-bottom: 12px">
+              Admin-only approval/rejection for property listings
+            </p>
+            <div id="propertyReviewList">
+              <p style="color: #7f8c8d">Loading listings...</p>
+            </div>
+          </div>
+
+          <div class="review-section">
+            <h2>Lead CRM</h2>
+            <p style="color: #7f8c8d; font-size: 13px; margin-bottom: 12px">
+              All incoming leads across approved listings
+            </p>
+            <div id="adminLeadsTableWrap">
+              <p style="color: #7f8c8d">Loading leads...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="back-link">
+          <a href="/">← Back to Main Portal</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const messageDiv = document.getElementById("message");
+      const adminLoginForm = document.getElementById("adminLoginForm");
+      const userManagementPanel = document.getElementById(
+        "userManagementPanel",
+      );
+
+      function showMessage(text, type) {
+        messageDiv.textContent = text;
+        messageDiv.className = `message ${type}`;
+        setTimeout(() => {
+          messageDiv.className = "message";
+        }, 5000);
+      }
+
+      adminLoginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("adminEmail").value.trim();
+        const password = document.getElementById("adminPassword").value;
+        const btn = e.target.querySelector(".btn-admin");
+
+        btn.disabled = true;
+        btn.innerHTML = "Verifying... <span class='loading show'>.</span>";
+
+        try {
+          const response = await fetch("/api/auth/admin-login", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ email, password }),
+          });
+          const data = await response.json();
+
+          if (!response.ok || !data.success) {
+            showMessage(data.message || "Invalid admin credentials", "error");
+            btn.disabled = false;
+            btn.innerHTML = "Login as Admin";
+            return;
+          }
+
+          localStorage.setItem("adminToken", data.user.uid || "admin");
+          localStorage.setItem("adminUid", data.user.uid || "");
+          localStorage.setItem("adminEmail", email);
+
+          showMessage("Admin login successful!", "success");
+          window.location.href = "/admin-dashboard";
+        } catch (error) {
+          showMessage(`Error: ${error.message}`, "error");
+          btn.disabled = false;
+          btn.innerHTML = "Login as Admin";
+        }
+      });
+
+      window.loadUsers = async function () {
+        try {
+          const response = await fetch("/api/auth/all-users");
+          const data = await response.json();
+          if (!response.ok || !data.success) {
+            showMessage(data.message || "Error loading users", "error");
+            return;
+          }
+          const usersList = document.getElementById("usersList");
+          const users = (data.users || []).filter((u) => u.role === "user");
+
+          document.getElementById("userCount").textContent = users.length;
+
+          if (users.length === 0) {
+            usersList.innerHTML =
+              "<p style='color: #7f8c8d; padding: 20px; text-align: center;'>No users found</p>";
+            return;
+          }
+
+          usersList.style.display = "block";
+          usersList.innerHTML = users
+            .map(
+              (user) => `
+            <div class="user-item">
+              <div class="user-info">
+                <div class="user-email">${user.email}</div>
+                <div class="user-name">${user.fullname || "N/A"}</div>
+              </div>
+              <button class="btn-delete" onclick="deleteUser('${user._id}', '${user.email}')">
+                🗑️ Delete
+              </button>
+            </div>
+          `,
+            )
+            .join("");
+        } catch (error) {
+          showMessage(`Error loading users: ${error.message}`, "error");
+        }
+      };
+
+      function statusChip(status) {
+        const key = String(status || "pending").toLowerCase();
+        return `<span class="status-chip status-${key}">${key}</span>`;
+      }
+
+      window.loadPropertiesForReview = async function () {
+        const adminUid = localStorage.getItem("adminUid");
+        if (!adminUid) return;
+        try {
+          const response = await fetch(
+            `/api/properties/admin/all?adminUid=${encodeURIComponent(adminUid)}`,
+          );
+          const data = await response.json();
+          if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to load property queue");
+          }
+
+          const wrap = document.getElementById("propertyReviewList");
+          const properties = data.properties || [];
+          if (!properties.length) {
+            wrap.innerHTML =
+              "<p style='color:#7f8c8d'>No listings available for review.</p>";
+            return;
+          }
+
+          wrap.innerHTML = properties
+            .map(
+              (p) => `
+              <div class="review-card">
+                <div style="display:flex; justify-content:space-between; gap:8px;">
+                  <strong>${p.title || "Untitled Property"}</strong>
+                  ${statusChip(p.approvalStatus)}
+                </div>
+                <div class="review-meta">
+                  Owner: ${p.owner?.fullname || p.uid} | ${p.owner?.email || ""} | Homepage: ${p.showOnHomepage ? "ON" : "OFF"}
+                </div>
+                <div class="review-meta">${p.description || ""}</div>
+                <div class="action-row">
+                  <button class="btn-small btn-approve" onclick="reviewProperty('${p._id}','approved')">Approve</button>
+                  <button class="btn-small btn-reject" onclick="reviewProperty('${p._id}','rejected')">Reject</button>
+                </div>
+              </div>
+            `,
+            )
+            .join("");
+        } catch (error) {
+          document.getElementById("propertyReviewList").innerHTML =
+            `<p style="color:#e74c3c">Failed to load listings: ${error.message}</p>`;
+        }
+      };
+
+      window.reviewProperty = async function (propertyId, status) {
+        const adminUid = localStorage.getItem("adminUid");
+        if (!adminUid) {
+          showMessage("Admin session missing", "error");
+          return;
+        }
+        const reviewNote =
+          status === "rejected"
+            ? prompt("Enter rejection reason (optional):", "") || ""
+            : "";
+        try {
+          const response = await fetch(`/api/properties/${propertyId}/review`, {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              adminUid,
+              status,
+              reviewNote,
+            }),
+          });
+          const data = await response.json();
+          if (!response.ok || !data.success) {
+            throw new Error(data.message || "Review action failed");
+          }
+          showMessage(data.message || "Listing updated", "success");
+          loadPropertiesForReview();
+        } catch (error) {
+          showMessage(error.message, "error");
+        }
+      };
+
+      window.loadAdminLeads = async function () {
+        const adminUid = localStorage.getItem("adminUid");
+        if (!adminUid) return;
+        try {
+          const response = await fetch(
+            `/api/leads/admin/all?adminUid=${encodeURIComponent(adminUid)}`,
+          );
+          const data = await response.json();
+          if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to load leads");
+          }
+
+          const leads = data.leads || [];
+          const wrap = document.getElementById("adminLeadsTableWrap");
+          if (!leads.length) {
+            wrap.innerHTML =
+              "<p style='color:#7f8c8d'>No leads received yet.</p>";
+            return;
+          }
+
+          wrap.innerHTML = `
+            <table class="lead-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Property</th>
+                  <th>Customer</th>
+                  <th>Owner</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${leads
+                  .map(
+                    (lead) => `
+                      <tr>
+                        <td>${new Date(lead.createdAt).toLocaleDateString()}</td>
+                        <td>${lead.propertyTitle || "-"}</td>
+                        <td>
+                          <div>${lead.customerName || "-"}</div>
+                          <div>${lead.customerPhone || "-"}</div>
+                          <div>${lead.customerEmail || ""}</div>
+                        </td>
+                        <td>
+                          <div>${lead.propertyOwner?.fullname || "-"}</div>
+                          <div>${lead.propertyOwner?.phone || ""}</div>
+                        </td>
+                        <td>${statusChip(lead.status)}</td>
+                      </tr>
+                    `,
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          `;
+        } catch (error) {
+          document.getElementById("adminLeadsTableWrap").innerHTML =
+            `<p style="color:#e74c3c">Failed to load leads: ${error.message}</p>`;
+        }
+      };
+
+      window.deleteUser = async function (userId, userEmail) {
+        if (
+          !confirm(`Delete user ${userEmail}?\n\nThis action cannot be undone.`)
+        ) {
+          return;
+        }
+
+        try {
+          // Delete from backend
+          const response = await fetch(`/api/auth/delete-user/${userId}`, {
+            method: "DELETE",
+            headers: {
+              "Content-Type": "application/json",
+            },
+          });
+
+          const data = await response.json();
+
+          if (data.success) {
+            showMessage(`✓ User ${userEmail} deleted successfully`, "success");
+            loadUsers();
+          } else {
+            showMessage(`Error: ${data.message}`, "error");
+          }
+        } catch (error) {
+          showMessage(`Error deleting user: ${error.message}`, "error");
+        }
+      };
+
+      window.logoutAdmin = async function () {
+        localStorage.removeItem("adminToken");
+        localStorage.removeItem("adminUid");
+        localStorage.removeItem("adminEmail");
+        adminLoginForm.style.display = "block";
+        userManagementPanel.style.display = "none";
+        document.getElementById("adminEmail").value = "";
+        document.getElementById("adminPassword").value = "";
+        showMessage("Logged out successfully", "success");
+      };
+
+      window.addEventListener("load", () => {
+        const adminUid = localStorage.getItem("adminUid");
+        if (!adminUid) return;
+        window.location.href = "/admin-dashboard";
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signup</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="auth-box">
+        <h1>Create Account</h1>
+        <p class="subtitle">Register as a user.</p>
+
+        <form id="signupForm">
+          <div class="form-group">
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" minlength="8" required />
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" minlength="8" required />
+          </div>
+          <button class="btn-primary" type="submit">Create Account</button>
+        </form>
+
+        <div id="errorMessage" class="error-message"></div>
+        <div id="successMessage" class="success-message"></div>
+        <div class="auth-link">Already have account? <a href="/auth">Login</a></div>
+      </div>
+    </div>
+
+    <script>
+      function getPasswordStrengthError(password) {
+        if (password.length < 8) return "Password must be at least 8 characters";
+        if (!/[A-Z]/.test(password))
+          return "Password must include at least one uppercase letter";
+        if (!/[a-z]/.test(password))
+          return "Password must include at least one lowercase letter";
+        if (!/[0-9]/.test(password))
+          return "Password must include at least one digit";
+        if (!/[^A-Za-z0-9]/.test(password))
+          return "Password must include at least one special character";
+        return "";
+      }
+
+      document.getElementById("signupForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const err = document.getElementById("errorMessage");
+        const ok = document.getElementById("successMessage");
+        err.className = "error-message";
+        ok.className = "success-message";
+        err.textContent = "";
+        ok.textContent = "";
+
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+        const strengthError = getPasswordStrengthError(password);
+        if (strengthError) {
+          err.className = "error-message show";
+          err.textContent = strengthError;
+          return;
+        }
+        if (password !== confirmPassword) {
+          err.className = "error-message show";
+          err.textContent = "Passwords do not match";
+          return;
+        }
+
+        const payload = {
+          fullname: document.getElementById("fullname").value.trim(),
+          phone: document.getElementById("phone").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          password,
+        };
+
+        try {
+          const response = await fetch("/api/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await response.json();
+          if (!response.ok || !data.success) {
+            err.className = "error-message show";
+            err.textContent = data.message || "Signup failed";
+            return;
+          }
+          localStorage.setItem("userData", JSON.stringify(data.user));
+          localStorage.setItem(
+            "authUser",
+            JSON.stringify({
+              uid: data.user.uid,
+              email: data.user.email,
+              displayName: data.user.fullname || "User",
+            }),
+          );
+          ok.className = "success-message show";
+          ok.textContent = "Account created. Redirecting...";
+          setTimeout(() => {
+            window.location.href = "/dashboard";
+          }, 900);
+        } catch (_) {
+          err.className = "error-message show";
+          err.textContent = "Signup failed";
+        }
+      });
+    </script>
+  </body>
+</html>

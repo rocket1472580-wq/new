@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resale Center - Sign In / Sign Up</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .auth-container {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        font-family: "Segoe UI", sans-serif;
+      }
+      .auth-box {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        width: 100%;
+        max-width: 400px;
+      }
+      .auth-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .form-group input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #bdc3c7;
+        border-radius: 5px;
+        box-sizing: border-box;
+      }
+      .btn-primary {
+        width: 100%;
+        padding: 12px;
+        background: #3498db;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+      .btn-google {
+        width: 100%;
+        padding: 12px;
+        background: white;
+        border: 1px solid #bdc3c7;
+        border-radius: 5px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .divider {
+        text-align: center;
+        margin: 20px 0;
+        position: relative;
+      }
+      .divider::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        width: 100%;
+        height: 1px;
+        background: #bdc3c7;
+      }
+      .divider span {
+        background: white;
+        padding: 0 10px;
+        position: relative;
+        color: #7f8c8d;
+        font-size: 12px;
+      }
+      .toggle-form {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+        color: #7f8c8d;
+      }
+      .toggle-form a {
+        color: #3498db;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .message {
+        padding: 12px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        display: none;
+        font-size: 13px;
+      }
+      .message.error {
+        background: #f8d7da;
+        color: #721c24;
+        display: block;
+      }
+      .message.success {
+        background: #d4edda;
+        color: #155724;
+        display: block;
+      }
+      .form {
+        display: none;
+      }
+      .form.active {
+        display: block;
+      }
+      .admin-login-link {
+        text-align: center;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #ecf0f1;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="auth-box">
+        <div class="auth-header">
+          <h1>Resale Center</h1>
+          <p id="headerSubtitle">Sign in to your account</p>
+        </div>
+        <div id="message" class="message"></div>
+        <div id="signinForm" class="form active">
+          <form id="emailSigninForm">
+            <div class="form-group">
+              <label>Email</label
+              ><input type="email" id="emailSignin" required />
+            </div>
+            <div class="form-group">
+              <label>Password</label
+              ><input type="password" id="passwordSignin" required />
+            </div>
+            <button type="submit" class="btn-primary">Sign In</button>
+          </form>
+          <div class="divider"><span>OR</span></div>
+          <button type="button" class="btn-google" id="googleSigninBtn">
+            <i class="fab fa-google"></i> Sign in with Google
+          </button>
+          <div class="toggle-form">
+            Don't have an account? <a onclick="toggleForm()">Sign up here</a>
+          </div>
+        </div>
+        <div id="signupForm" class="form">
+          <form id="emailSignupForm">
+            <div class="form-group">
+              <label>Full Name</label
+              ><input type="text" id="signupFullname" required />
+            </div>
+            <div class="form-group">
+              <label>Email</label
+              ><input type="email" id="signupEmail" required />
+            </div>
+            <div class="form-group">
+              <label>Password</label
+              ><input
+                type="password"
+                id="signupPassword"
+                minlength="8"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Confirm Password</label
+              ><input
+                type="password"
+                id="signupConfirmPassword"
+                minlength="8"
+                required
+              />
+            </div>
+            <button type="submit" class="btn-primary">Create Account</button>
+          </form>
+          <div class="divider"><span>OR</span></div>
+          <button type="button" class="btn-google" id="googleSignupBtn">
+            <i class="fab fa-google"></i> Sign up with Google
+          </button>
+          <div class="toggle-form">
+            Already have an account? <a onclick="toggleForm()">Sign in here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module">
+      import {
+        auth,
+        googleProvider,
+        signInWithPopup,
+        createUserWithEmailAndPassword,
+        signInWithEmailAndPassword,
+        onAuthStateChanged,
+      } from "/js/firebase-config.js";
+
+      const messageDiv = document.getElementById("message");
+      const googleSigninBtn = document.getElementById("googleSigninBtn");
+      const googleSignupBtn = document.getElementById("googleSignupBtn");
+      let authActionInFlight = false;
+      let bootstrappedSession = false;
+
+      function showMessage(text, type) {
+        messageDiv.textContent = text;
+        messageDiv.className = `message ${type}`;
+        setTimeout(() => {
+          messageDiv.className = "message";
+        }, 5000);
+      }
+
+      function normalizeErrorMessage(error) {
+        const code = String(error?.code || "");
+        if (code === "auth/user-not-found") return "No account found for this email.";
+        if (code === "auth/wrong-password") return "Incorrect password.";
+        if (code === "auth/invalid-credential")
+          return "Invalid email or password.";
+        if (code === "auth/email-already-in-use")
+          return "Email already in use. Try signing in instead.";
+        if (code === "auth/popup-closed-by-user")
+          return "Google sign-in popup was closed.";
+        if (code === "auth/operation-not-allowed")
+          return "Email/password sign-up is disabled in Firebase console.";
+        return error?.message || "Authentication failed.";
+      }
+
+      function buildFallbackName(email) {
+        const local = String(email || "").split("@")[0] || "";
+        if (!local) return "User";
+        return local
+          .replace(/[._-]+/g, " ")
+          .trim()
+          .split(" ")
+          .filter(Boolean)
+          .map((part) => part[0].toUpperCase() + part.slice(1))
+          .join(" ");
+      }
+
+      function storeSession(user) {
+        localStorage.setItem("userData", JSON.stringify(user));
+        localStorage.setItem(
+          "authUser",
+          JSON.stringify({
+            uid: user.uid,
+            email: user.email,
+            displayName: user.fullname || "User",
+          }),
+        );
+      }
+
+      async function syncFirebaseUserToMongo(firebaseUser, requestedFullname = "") {
+        const payload = {
+          uid: firebaseUser.uid,
+          email: firebaseUser.email,
+          fullname:
+            String(requestedFullname || "").trim() ||
+            firebaseUser.displayName ||
+            buildFallbackName(firebaseUser.email),
+          photoURL: firebaseUser.photoURL || "",
+        };
+        const response = await fetch("/api/auth/firebase-sync", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await response.json();
+        if (!response.ok || !data.success || !data.user) {
+          throw new Error(data.message || "Could not sync user profile.");
+        }
+        return data.user;
+      }
+
+      async function completeAuthAndRedirect(firebaseUser, requestedFullname = "") {
+        const mongoUser = await syncFirebaseUserToMongo(
+          firebaseUser,
+          requestedFullname,
+        );
+        storeSession(mongoUser);
+        window.location.href = "/dashboard";
+      }
+
+      function setGoogleButtonsDisabled(disabled) {
+        googleSigninBtn.disabled = disabled;
+        googleSignupBtn.disabled = disabled;
+      }
+
+      function getPasswordStrengthError(password) {
+        if (password.length < 8) return "Password must be at least 8 characters.";
+        if (!/[A-Z]/.test(password))
+          return "Password must include at least one uppercase letter.";
+        if (!/[a-z]/.test(password))
+          return "Password must include at least one lowercase letter.";
+        if (!/[0-9]/.test(password))
+          return "Password must include at least one digit.";
+        if (!/[^A-Za-z0-9]/.test(password))
+          return "Password must include at least one special character.";
+        return "";
+      }
+      window.toggleForm = function () {
+        const signin = document.getElementById("signinForm");
+        const signup = document.getElementById("signupForm");
+        const sub = document.getElementById("headerSubtitle");
+        signin.classList.toggle("active");
+        signup.classList.toggle("active");
+        sub.textContent = signup.classList.contains("active")
+          ? "Create a new account"
+          : "Sign in to your account";
+        messageDiv.className = "message";
+      };
+
+      document
+        .getElementById("emailSigninForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const btn = e.target.querySelector(".btn-primary");
+          btn.disabled = true;
+          authActionInFlight = true;
+          try {
+            const res = await signInWithEmailAndPassword(
+              auth,
+              document.getElementById("emailSignin").value,
+              document.getElementById("passwordSignin").value,
+            );
+            await completeAuthAndRedirect(res.user);
+          } catch (err) {
+            showMessage(normalizeErrorMessage(err), "error");
+          } finally {
+            btn.disabled = false;
+            authActionInFlight = false;
+          }
+        });
+
+      document
+        .getElementById("emailSignupForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const btn = e.target.querySelector(".btn-primary");
+          const signupPassword = document.getElementById("signupPassword").value;
+          const confirmPassword = document.getElementById(
+            "signupConfirmPassword",
+          ).value;
+          const strengthError = getPasswordStrengthError(signupPassword);
+          if (strengthError) return showMessage(strengthError, "error");
+          if (
+            signupPassword !==
+            confirmPassword
+          )
+            return showMessage("Passwords do not match!", "error");
+          btn.disabled = true;
+          authActionInFlight = true;
+          try {
+            const res = await createUserWithEmailAndPassword(
+              auth,
+              document.getElementById("signupEmail").value,
+              signupPassword,
+            );
+            await completeAuthAndRedirect(
+              res.user,
+              document.getElementById("signupFullname").value,
+            );
+          } catch (err) {
+            showMessage(normalizeErrorMessage(err), "error");
+          } finally {
+            btn.disabled = false;
+            authActionInFlight = false;
+          }
+        });
+
+      const googleAuth = async () => {
+        authActionInFlight = true;
+        setGoogleButtonsDisabled(true);
+        try {
+          const res = await signInWithPopup(auth, googleProvider);
+          await completeAuthAndRedirect(res.user);
+        } catch (err) {
+          showMessage(normalizeErrorMessage(err), "error");
+        } finally {
+          authActionInFlight = false;
+          setGoogleButtonsDisabled(false);
+        }
+      };
+
+      document.getElementById("googleSigninBtn").onclick = googleAuth;
+      document.getElementById("googleSignupBtn").onclick = googleAuth;
+
+      // Auto-redirect if already logged in
+      onAuthStateChanged(auth, async (user) => {
+        if (!user || authActionInFlight || bootstrappedSession) return;
+        bootstrappedSession = true;
+        try {
+          await completeAuthAndRedirect(user);
+        } catch (error) {
+          showMessage(normalizeErrorMessage(error), "error");
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Setup</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="auth-box">
+        <h1>Initial Admin Setup</h1>
+        <p class="subtitle">Create the first admin account (one-time setup).</p>
+
+        <form id="adminSetupForm">
+          <div class="form-group">
+            <label for="fullname">Full Name</label>
+            <input id="fullname" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" type="password" minlength="6" required />
+          </div>
+          <button class="btn-primary" type="submit">Create Admin</button>
+        </form>
+
+        <div id="message" class="error-message"></div>
+        <div class="auth-link"><a href="/admin-portal">Back to Admin Portal</a></div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("adminSetupForm");
+      const msg = document.getElementById("message");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        msg.className = "error-message";
+        msg.textContent = "";
+
+        const payload = {
+          fullname: document.getElementById("fullname").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          password: document.getElementById("password").value,
+        };
+
+        try {
+          const response = await fetch("/api/auth/create-initial-admin", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await response.json();
+
+          if (!response.ok || !data.success) {
+            msg.className = "error-message show";
+            msg.textContent = data.message || "Failed to create admin account";
+            return;
+          }
+
+          msg.className = "success-message show";
+          msg.textContent = "Admin account created. Redirecting to admin portal...";
+          setTimeout(() => {
+            window.location.href = "/admin-portal";
+          }, 1200);
+        } catch (_) {
+          msg.className = "error-message show";
+          msg.textContent = "Failed to create admin account";
+        }
+      });
+    </script>
+  </body>
+</html>
